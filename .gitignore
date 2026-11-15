@@ -1,0 +1,14 @@
+input/
+output/
+samples/
+__pycache__/
+*.pdf
+.clasp.json
+appsscript.json
+コード.js
+*.bat
+
+# 名前などの個人情報を含む（コミットしない）
+*.xlsx
+*.csv
+ぴん球_取り込み用.json
