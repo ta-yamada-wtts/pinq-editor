@@ -964,19 +964,26 @@
       .section-card { border: 1px solid var(--border); }
       .form-input, .form-textarea, .form-select { border-color: var(--border); }
     }
+
+    /* ---- 線画アイコン（SF Symbols風・文字色に追従） ---- */
+    .ic { width: 1.15em; height: 1.15em; vertical-align: -0.2em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; margin-right: .3em; }
+    .ic:last-child { margin-right: 0; }
+    header h1 .ic { width: 1.4em; height: 1.4em; color: var(--primary); }
+    #toastIcon .ic { width: 1.25em; height: 1.25em; vertical-align: -0.25em; }
   </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol><symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol><symbol id="i-compress" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></symbol><symbol id="i-toolbox" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol><symbol id="i-vert" viewBox="0 0 24 24"><path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M6 12H5a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-1"/></symbol><symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L20 18M8 16.5L20 6"/></symbol><symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></g></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-7 7c-3 0-4-1.5-6-4.5l-1-2a1.5 1.5 0 0 1 2.500-1.600L8 14"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800zM19 16l.8 2.200L22 19l-2.200.8L19 22l-.8-2.200L16 19l2.200-.8z"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.200v.1"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.600 5.600c3 2 3 5 0 7M18.400 18.400c-3-2-3-5 0-7"/></symbol><symbol id="i-penline" viewBox="0 0 24 24"><path d="M4 21h16"/><path d="M6 17l1-4 8-8a2 2 0 0 1 3 3l-8 8z"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></symbol><symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/></symbol></svg>
 
   <header>
     <h1>
-      <span>🏓</span>
+      <span><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg></span>
       <span>ぴん球 PDFエディタ</span>
       <span class="badge">高精細表示対応</span>
     </h1>
     <div class="header-actions">
-      <button type="button" class="tool-open-btn" onclick="openTools('split')" title="PDFの分割・圧縮・完成作品のアーカイブ">🧰 ツール</button>
-      <a class="wr-open-btn" href="https://circle-roster.web.app/pinq-writers.html" target="_blank" rel="noopener" title="執筆依頼の管理（別のページが開きます。共有保存つき）">✍️ 執筆依頼</a>
+      <button type="button" class="tool-open-btn" onclick="openTools('split')" title="PDFの分割・圧縮・完成作品のアーカイブ"><svg class="ic" aria-hidden="true"><use href="#i-toolbox"/></svg> ツール</button>
+      <a class="wr-open-btn" href="https://circle-roster.web.app/pinq-writers.html" target="_blank" rel="noopener" title="執筆依頼の管理（別のページが開きます。共有保存つき）"><svg class="ic" aria-hidden="true"><use href="#i-penline"/></svg> 執筆依頼</a>
     </div>
   </header>
 
@@ -991,8 +998,8 @@
         
         <!-- 自動保存状態 ＆ 全データ初期化 -->
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding:6px 10px; background:#f1f5f9; border-radius:6px; border:1px solid #cbd5e1;">
-          <span style="font-size:0.74rem; color:#475569; font-weight:600;" id="saveStatusIndicator">💾 自動保存有効（リロード時も保持）</span>
-          <button type="button" onclick="confirmResetAllData()" style="background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; border-radius:4px; padding:4px 8px; font-size:0.72rem; font-weight:700; cursor:pointer;">🗑 全データ初期化</button>
+          <span style="font-size:0.74rem; color:#475569; font-weight:600;" id="saveStatusIndicator"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg> 自動保存有効（リロード時も保持）</span>
+          <button type="button" onclick="confirmResetAllData()" style="background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; border-radius:4px; padding:4px 8px; font-size:0.72rem; font-weight:700; cursor:pointer;"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> 全データ初期化</button>
         </div>
 
         <!-- 1. 表紙 -->
@@ -1007,7 +1014,7 @@
           </div>
           <div id="coverFileDisplay" style="display:none;" class="file-item">
             <span class="file-name" id="coverFileName"></span>
-            <button class="btn-icon" onclick="clearCover()">✕ 削除</button>
+            <button class="btn-icon" onclick="clearCover()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg> 削除</button>
           </div>
         </div>
 
@@ -1032,7 +1039,7 @@
           </div>
           <div class="body-list" id="bodyList" data-dir="v"></div>
           <div class="sort-bar" id="bodySortBar" style="display:none;">
-            <span style="font-size:0.72rem; color:#64748b; align-self:center;">「⠿」をつかんで動かすと並び替え：</span>
+            <span style="font-size:0.72rem; color:#64748b; align-self:center;">「<svg class="ic" aria-hidden="true"><use href="#i-grip"/></svg>」をつかんで動かすと並び替え：</span>
             <button type="button" onclick="sortBodyBy('name')">名前順</button>
             <button type="button" onclick="sortBodyBy('reverse')">逆順</button>
           </div>
@@ -1058,7 +1065,7 @@
 
             <div style="margin-bottom:12px;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                <span class="form-label" style="margin-bottom:0; font-weight:700;">📷 掲載画像（任意・自由配置）</span>
+                <span class="form-label" style="margin-bottom:0; font-weight:700;"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg> 掲載画像（任意・自由配置）</span>
                 <button type="button" class="btn-icon" onclick="document.getElementById('afterwordImageInput').click()" style="color:var(--primary); font-weight:700; font-size:0.78rem;">＋ 画像を追加</button>
               </div>
               <div class="drop-zone" id="afterwordImageDropZone" onclick="document.getElementById('afterwordImageInput').click()" style="padding:14px 10px; min-height:auto;">
@@ -1071,7 +1078,7 @@
             </div>
 
             <div style="background:#f8fafc; padding:10px 12px; border-radius:6px; border:1px solid #cbd5e1;">
-              <span class="form-label" style="color:#1e293b; font-weight:700; margin-bottom:6px;">📄 右下の発行情報枠（奥付）</span>
+              <span class="form-label" style="color:#1e293b; font-weight:700; margin-bottom:6px;"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg> 右下の発行情報枠（奥付）</span>
               
               <div style="margin-bottom:6px;">
                 <label class="form-label">号名（サブタイトル）</label>
@@ -1113,7 +1120,7 @@
           </div>
           <div id="backCoverFileDisplay" style="display:none;" class="file-item">
             <span class="file-name" id="backCoverFileName"></span>
-            <button class="btn-icon" onclick="clearBackCover()">✕ 削除</button>
+            <button class="btn-icon" onclick="clearBackCover()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg> 削除</button>
           </div>
         </div>
 
@@ -1134,9 +1141,9 @@
       </div>
 
       <div class="action-bar">
-        <button class="btn-secondary" onclick="goToPreviewTab()">👁 プレビュー＆校正画面へ</button>
+        <button class="btn-secondary" onclick="goToPreviewTab()"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg> プレビュー＆校正画面へ</button>
         <button class="btn-main" onclick="exportFinalPdf()">
-          <span>🚀 完成版PDFを発行・保存</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg> 完成版PDFを発行・保存</span>
         </button>
       </div>
     </div>
@@ -1148,28 +1155,28 @@
           <!-- タップしてページ番号入力・ジャンプできるボタン -->
           <button type="button" class="page-indicator-btn" id="lblPageIndicator" onclick="openJumpPageModal()" title="タップしてページ番号を入力してジャンプ" style="background:#334155; color:#f8fafc; border:1px solid #64748b; padding:4px 8px; border-radius:4px; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
             <span id="lblPageText">0 / 0</span>
-            <span style="font-size:0.68rem; opacity:0.8;">🔍移動</span>
+            <span style="font-size:0.68rem; opacity:0.8;"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>移動</span>
           </button>
           <span class="source-tag" id="lblPageSource" style="display:none;">（一覧表示中）</span>
         </div>
         <div class="toolbar-right">
           <!-- モード切替: スクロール vs 黒塗り（スクロール画面上で直接黒塗り可能！） -->
           <div class="toolbar-mode-group">
-            <button type="button" class="btn-mode active" id="btnModeScroll" onclick="setEditorMode('scroll')">🖐️ スクロール</button>
-            <button type="button" class="btn-mode" id="btnModeRedact" onclick="setEditorMode('redact')">✏️ 黒塗り</button>
+            <button type="button" class="btn-mode active" id="btnModeScroll" onclick="setEditorMode('scroll')"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg> スクロール</button>
+            <button type="button" class="btn-mode" id="btnModeRedact" onclick="setEditorMode('redact')"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg> 黒塗り</button>
           </div>
           <!-- 拡大率コントロール -->
           <div style="display:flex; align-items:center; background:#334155; border-radius:4px; border:1px solid #64748b; margin-right:4px;">
-            <button class="page-nav-btn" style="border:none; padding:4px 7px;" onclick="zoomPreview(-0.15)" title="縮小 (Ctrl+ホイール下)">🔍-</button>
+            <button class="page-nav-btn" style="border:none; padding:4px 7px;" onclick="zoomPreview(-0.15)" title="縮小 (Ctrl+ホイール下)"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>-</button>
             <button id="lblZoomLevel" onclick="resetZoomTo100()" style="font-size:0.75rem; min-width:44px; text-align:center; background:none; border:none; color:white; font-weight:700; cursor:pointer;" title="クリックで100%原寸に戻す">100%</button>
-            <button class="page-nav-btn" style="border:none; padding:4px 7px;" onclick="zoomPreview(0.15)" title="拡大 (Ctrl+ホイール上)">🔍+</button>
+            <button class="page-nav-btn" style="border:none; padding:4px 7px;" onclick="zoomPreview(0.15)" title="拡大 (Ctrl+ホイール上)"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>+</button>
           </div>
           <!-- PC用便利ズームプリセット -->
-          <button type="button" class="btn-zoom-preset pc-only-zoom" onclick="zoomFitPage()" title="画面の高さに合わせてページ全体を表示">↕ 全体</button>
+          <button type="button" class="btn-zoom-preset pc-only-zoom" onclick="zoomFitPage()" title="画面の高さに合わせてページ全体を表示"><svg class="ic" aria-hidden="true"><use href="#i-vert"/></svg> 全体</button>
           <button type="button" class="btn-zoom-preset pc-only-zoom" onclick="zoomFitWidth()" title="画面の幅に合わせて表示">⤢ 幅</button>
           <button type="button" class="btn-zoom-preset pc-only-zoom" onclick="resetZoomTo100()" title="100%（A4原寸）">100%</button>
           <button class="btn-redact-action" onclick="undoRedaction()">⤺ 取消</button>
-          <button class="btn-redact-action" onclick="clearPageRedactions()">🗑 全消去</button>
+          <button class="btn-redact-action" onclick="clearPageRedactions()"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> 全消去</button>
         </div>
       </div>
 
@@ -1180,7 +1187,7 @@
 
       <div class="action-bar" style="background:#1e293b; border-color:#334155;">
         <button class="btn-main" onclick="exportFinalPdf()">
-          <span>🚀 完成版PDFを発行・保存</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg> 完成版PDFを発行・保存</span>
         </button>
       </div>
     </div>
@@ -1189,7 +1196,7 @@
   <!-- ページ番号ジャンプモーダル -->
   <div id="jumpPageModal" class="modal-overlay" style="display:none;" onclick="if(event.target === this) closeJumpPageModal()">
     <div class="modal-card" style="max-width:320px; padding:18px;">
-      <h3 style="margin:0 0 12px; font-size:1rem; color:#0f172a; font-weight:700;">📍 ページへジャンプ</h3>
+      <h3 style="margin:0 0 12px; font-size:1rem; color:#0f172a; font-weight:700;"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> ページへジャンプ</h3>
       <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:16px;">
         <span style="font-size:1rem; color:#475569; font-weight:700;">P.</span>
         <input type="number" id="jumpPageInput" min="1" max="1" style="width:100px; padding:8px 10px; font-size:1.2rem; text-align:center; font-weight:700; border:2px solid var(--primary); border-radius:6px;" inputmode="numeric" onkeydown="if(event.key==='Enter') executeJumpPage()">
@@ -1214,7 +1221,7 @@
       </div>
       
       <div style="font-size:0.75rem; color:#64748b; line-height:1.45; background:#f8fafc; padding:8px 10px; border-radius:6px; border:1px solid #e2e8f0;">
-        ⚡ 300枚近い大容量でもメモリを最適化しながら安全に結合しています。画面を閉じずにお待ちください。
+        <svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg> 300枚近い大容量でもメモリを最適化しながら安全に結合しています。画面を閉じずにお待ちください。
       </div>
     </div>
   </div>
@@ -1222,55 +1229,55 @@
   <!-- 発行完了モーダル -->
   <div id="downloadModal" class="modal-overlay" style="display:none;" onclick="if(event.target === this) closeDownloadModal()">
     <div class="modal-card">
-      <div style="font-size: 2.2rem; margin-bottom: 8px;">🎉</div>
+      <div style="font-size: 2.2rem; margin-bottom: 8px;"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></div>
       <h3 style="margin: 0 0 10px; font-size: 1.15rem; color: #0f172a; font-weight: 700;">完成版PDFの発行が完了しました！</h3>
       <p style="font-size: 0.88rem; color: #475569; line-height: 1.5; margin: 0 0 10px;">
         <code id="downloadFileName" style="background:#e0e7ff; color:#3730a3; padding:4px 10px; border-radius:6px; font-weight:700; display:inline-block;">ぴん球_完成版.pdf</code>
       </p>
 
       <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:6px; padding:6px 10px; margin-bottom:14px; font-size:0.75rem; color:#065f46; font-weight:600; text-align:center;">
-        ✅ 発行完了に伴い、保持していた一時データは自動消去されました
+        <svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 発行完了に伴い、保持していた一時データは自動消去されました
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 10px;">
         <!-- ステップ1: 保存ボタン -->
         <button id="btnSavePdf" onclick="downloadPdfDirect()" class="btn-main" style="width:100%; padding:13px; font-size:0.98rem; font-weight:700; background:#2563eb; border:none; border-radius:8px; display:flex; justify-content:center; align-items:center; gap:8px; cursor:pointer; color:white; box-shadow:0 2px 4px rgba(37,99,235,0.2);">
-          <span>📥 ① PDFを端末に保存する</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> ① PDFを端末に保存する</span>
         </button>
 
         <!-- ステップ2: LINE起動ボタン -->
         <button id="btnOpenLine" onclick="openLineApp()" class="btn-main" style="width:100%; padding:13px; font-size:0.98rem; font-weight:700; background:#06c755; border:none; border-radius:8px; display:flex; justify-content:center; align-items:center; gap:8px; cursor:pointer; color:white; box-shadow:0 2px 4px rgba(6,199,85,0.2);">
-          <span>💬 ② LINEアプリを開く</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg> ② LINEアプリを開く</span>
         </button>
 
         <!-- サブアクション -->
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button onclick="handleShareOrSave()" class="btn btn-secondary" style="padding:9px 6px; font-size:0.8rem; color:#475569; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; cursor:pointer;">
-            <span>📤 共有メニュー</span>
+            <span><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> 共有メニュー</span>
           </button>
           <a id="btnOpenPdfDirect" href="#" target="_blank" class="btn btn-secondary" style="text-decoration:none; display:flex; justify-content:center; align-items:center; gap:4px; padding:9px 6px; font-size:0.8rem; color:#475569; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;">
-            <span>📄 画面で開く</span>
+            <span><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg> 画面で開く</span>
           </a>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button onclick="openToolsWithResult('compress')" class="btn btn-secondary" style="padding:9px 6px; font-size:0.8rem; color:#475569; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; cursor:pointer;">🗜 サイズを小さくする</button>
-          <button onclick="openTools('archive')" class="btn btn-secondary" style="padding:9px 6px; font-size:0.8rem; color:#475569; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; cursor:pointer;">📚 アーカイブを見る</button>
+          <button onclick="openToolsWithResult('compress')" class="btn btn-secondary" style="padding:9px 6px; font-size:0.8rem; color:#475569; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; cursor:pointer;"><svg class="ic" aria-hidden="true"><use href="#i-compress"/></svg> サイズを小さくする</button>
+          <button onclick="openTools('archive')" class="btn btn-secondary" style="padding:9px 6px; font-size:0.8rem; color:#475569; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; cursor:pointer;"><svg class="ic" aria-hidden="true"><use href="#i-archive"/></svg> アーカイブを見る</button>
         </div>
         <div id="archiveSavedNote" style="font-size:0.74rem; color:#475569; text-align:center;"></div>
 
-        <button class="btn btn-secondary" onclick="closeDownloadModal()" style="width:100%; padding:8px; font-size:0.82rem; color:#64748b; background:transparent; border:none; cursor:pointer;">✕ 閉じる（新規作成に戻る）</button>
+        <button class="btn btn-secondary" onclick="closeDownloadModal()" style="width:100%; padding:8px; font-size:0.82rem; color:#64748b; background:transparent; border:none; cursor:pointer;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg> 閉じる（新規作成に戻る）</button>
       </div>
 
       <div style="margin-top: 14px; font-size: 0.82rem; color: #334155; text-align: left; background: #f0fdf4; padding: 12px 14px; border-radius: 8px; border: 1px solid #bbf7d0; line-height: 1.65;">
-        <b style="color:#166534; font-size:0.88rem;">📱 LINEへの送信手順（かんたん2ステップ）:</b>
+        <b style="color:#166534; font-size:0.88rem;"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> LINEへの送信手順（かんたん2ステップ）:</b>
         <ol style="margin: 6px 0 8px 0; padding-left: 20px; font-size: 0.8rem;">
           <li>上の<b>「① PDFを端末に保存する」</b>を押して保存（ダウンロード）。</li>
           <li>上の<b>「② LINEアプリを開く」</b>を押して、送りたい人のトーク画面を開く。</li>
           <li>トーク画面左下の <b>「＋」→「ファイル」</b> を選ぶと、<b>一番上に完成版PDFがある</b>のでタップして送信！</li>
         </ol>
         <div style="font-size:0.73rem; color:#64748b; border-top:1px dashed #cbd5e1; padding-top:6px; margin-top:6px; line-height:1.45;">
-          ⚠️ <b>共有メニュー（その他）にLINEが出ない理由:</b><br>
+          <svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg> <b>共有メニュー（その他）にLINEが出ない理由:</b><br>
           AppleとLINEの制限により、Safari等のWeb上から直接PDFをLINEアプリへ受け渡す共有機能はLINE側が非対応となっているためです（故障や設定ミスではありません）。上記の手順がiPhoneで最も速く確実に送れる方法です。
         </div>
       </div>
@@ -1278,7 +1285,7 @@
   </div>
 
   <div id="toast">
-    <span id="toastIcon">✅</span>
+    <span id="toastIcon"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
     <span id="toastMessage"></span>
   </div>
 
@@ -1336,7 +1343,7 @@
     }
 
     // ========================================================
-    // 💾 IndexedDB による大容量ファイル＆編集データ自動保存
+    // IndexedDB による大容量ファイル＆編集データ自動保存
     // - リロードやブラウザ再起動時も選択したファイルを完全復元
     // ========================================================
     const DB_NAME = 'PinqEditorDB';
@@ -1420,7 +1427,7 @@
           savedAt: Date.now()
         }, 'current');
         const ind = document.getElementById('saveStatusIndicator');
-        if (ind) ind.textContent = `💾 保存済み (${new Date().toLocaleTimeString()})`;
+        if (ind) ind.textContent = ` 保存済み (${new Date().toLocaleTimeString()})`;
       } catch (err) {
         _lastFilesSig = null;
         console.warn("IndexedDB保存失敗:", err);
@@ -1459,7 +1466,7 @@
         tx.objectStore(STORE_NAME).delete('files');
         _lastFilesSig = null;
         const ind = document.getElementById('saveStatusIndicator');
-        if (ind) ind.textContent = '🗑 発行完了により一時データ消去済み';
+        if (ind) ind.textContent = ' 発行完了により一時データ消去済み';
       } catch (e) {}
     }
 
@@ -1520,7 +1527,7 @@
       if (/Line\//i.test(navigator.userAgent)) {
         const lineBanner = document.createElement('div');
         lineBanner.style.cssText = 'background:#fef3c7; color:#92400e; padding:10px 14px; font-size:0.82rem; line-height:1.4; border-bottom:1px solid #fde68a; display:flex; align-items:center; justify-content:space-between; gap:10px; z-index:99999; position:relative;';
-        lineBanner.innerHTML = '<span>💡 LINE内ブラウザをお使いです。PDFの保存・共有をスムーズにするため、右上の<b>「︙」</b>から<b>「デフォルトのブラウザ（Safari等）で開く」</b>をおすすめします。</span><button onclick="this.parentElement.remove()" style="background:none; border:none; font-size:1.1rem; cursor:pointer; color:#92400e; padding:4px;">✕</button>';
+        lineBanner.innerHTML = '<span><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg> LINE内ブラウザをお使いです。PDFの保存・共有をスムーズにするため、右上の<b>「︙」</b>から<b>「デフォルトのブラウザ（Safari等）で開く」</b>をおすすめします。</span><button onclick="this.parentElement.remove()" style="background:none; border:none; font-size:1.1rem; cursor:pointer; color:#92400e; padding:4px;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>';
         document.body.insertBefore(lineBanner, document.body.firstChild);
       }
 
@@ -1590,7 +1597,7 @@
           if (typeof saved.tocText === 'string') document.getElementById('tocText').value = saved.tocText;
           if (coverFile || bodyFiles.length > 0 || backCoverFile || afterwordImages.length > 0 || (document.getElementById('tocText').value || '').trim()) {
             refreshPreview();
-            showToast("前回の編集データを復元しました ✨", "🔄");
+            showToast("前回の編集データを復元しました", "🔄");
           }
         } catch (e) {
           console.warn("復元処理エラー:", e);
@@ -1607,7 +1614,7 @@
         div.innerHTML = `
           <div class="comment-card-header">
             <span>コメント ${idx + 1}</span>
-            ${comments.length > 1 ? `<button type="button" class="btn-icon" onclick="removeCommentBlock(${idx})" style="padding:0; min-height:auto;">✕ 枠を削除</button>` : ''}
+            ${comments.length > 1 ? `<button type="button" class="btn-icon" onclick="removeCommentBlock(${idx})" style="padding:0; min-height:auto;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg> 枠を削除</button>` : ''}
           </div>
           <div style="margin-bottom:6px;">
             <textarea class="form-textarea" rows="3" placeholder="コメント本文を入力..." oninput="updateCommentBody(${idx}, this.value)">${c.body}</textarea>
@@ -1764,7 +1771,7 @@
         }
         div.innerHTML = `
           <img src="${thumbUrl}" alt="${item.file.name}">
-          <button type="button" class="thumb-remove" onclick="event.stopPropagation(); removeAfterwordImageById('${item.id}')" title="削除">✕</button>
+          <button type="button" class="thumb-remove" onclick="event.stopPropagation(); removeAfterwordImageById('${item.id}')" title="削除"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
           <div class="thumb-name">${item.file.name}</div>
         `;
         div.onclick = () => selectAfterwordImage(item.id, true);
@@ -1917,7 +1924,7 @@
           del.type = 'button';
           del.className = 'aw-img-del';
           del.title = '画像を削除';
-          del.textContent = '✕';
+          del.textContent = '<svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>';
           del.addEventListener('pointerdown', (e) => e.stopPropagation());
           del.addEventListener('click', (e) => {
             e.preventDefault();
@@ -1953,7 +1960,7 @@
         del.type = 'button';
         del.className = 'aw-img-del';
         del.title = '画像を削除';
-        del.textContent = '✕';
+        del.textContent = '<svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>';
         del.addEventListener('pointerdown', (e) => e.stopPropagation());
         del.addEventListener('click', (e) => {
           e.preventDefault();
@@ -2191,9 +2198,16 @@
       showToast("倍率を 100%（原寸）に戻しました", "🔍");
     }
 
+    // トーストの絵文字指定は、線画アイコンに置き換えて表示する
+    const TOAST_ICON_MAP = {'✕':'x','📄':'doc','📚':'archive','🗑':'trash','🗜':'compress','🔍':'search','✏':'pencil','✅':'check','📥':'download','🧰':'toolbox','💾':'save','↕':'vert','📍':'pin','📤':'share','✂':'scissors','⠿':'grip','📷':'image','🚀':'send','🖐':'hand','🎉':'sparkle','⚠':'alert','↩':'undo','➕':'plus','🏓':'ball','✍':'penline','👁':'eye','⚡':'bolt','💬':'message','📱':'phone','💡':'bulb','🔄':'refresh','▲':'up','▼':'down','📅':'calendar','ℹ':'info','✨':'sparkle'};
+    function toastIconHtml(k) {
+      const n = TOAST_ICON_MAP[String(k || '').replace(/\uFE0F/g, '')];
+      return n ? '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>' : '';
+    }
+
     function showToast(msg, icon = '✅') {
       const toast = document.getElementById('toast');
-      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastIcon').innerHTML = toastIconHtml(icon);
       document.getElementById('toastMessage').textContent = msg;
       toast.classList.add('show');
       setTimeout(() => {
@@ -2259,14 +2273,14 @@
         div.className = 'body-item';
         div.innerHTML = `
           <div class="body-name" title="${item.name}">
-            <span class="drag-handle" title="つかんで動かすと並び替え">⠿</span>
+            <span class="drag-handle" title="つかんで動かすと並び替え"><svg class="ic" aria-hidden="true"><use href="#i-grip"/></svg></span>
             <span class="body-index">${index + 1}</span>
             <span>${item.name}</span>
           </div>
           <div style="display:flex; gap:2px;">
-            <button class="btn-icon" onclick="moveBody(${index}, -1)" ${index === 0 ? 'disabled' : ''}>▲</button>
-            <button class="btn-icon" onclick="moveBody(${index}, 1)" ${index === bodyFiles.length - 1 ? 'disabled' : ''}>▼</button>
-            <button class="btn-icon" onclick="removeBody(${index})">✕</button>
+            <button class="btn-icon" onclick="moveBody(${index}, -1)" ${index === 0 ? 'disabled' : ''}><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+            <button class="btn-icon" onclick="moveBody(${index}, 1)" ${index === bodyFiles.length - 1 ? 'disabled' : ''}><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <button class="btn-icon" onclick="removeBody(${index})"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
           </div>
         `;
         list.appendChild(div);
@@ -2483,7 +2497,7 @@
     }
 
     // ========================================================
-    // 🌟 物理解像度で直接描画する共通レンダリング関数
+    // 物理解像度で直接描画する共通レンダリング関数
     // - PDFも画像も物理解像度で直接ラスタライズし、くっきり高精細
     // - 300枚超対応: LRUキャッシュで開くPDFドキュメントを常時5件以下に抑制
     // ========================================================
@@ -2647,7 +2661,7 @@
     }
 
     // ========================================================
-    // 🌟 黒塗りモード用：単一ページレンダリング
+    // 黒塗りモード用：単一ページレンダリング
     // ========================================================
     async function renderCurrentPage() {
       updateToolbarInfo();
@@ -2683,7 +2697,7 @@
     }
 
     // ========================================================
-    // 🎨 見本画像完全一致：編集後記レンダリング
+    // 見本画像完全一致：編集後記レンダリング
     // - A4（595.28pt）に対する黄金比率:
     //   タイトル 17.5pt, 本文 11.0pt, 行送り 23.5pt, 奥付 8.5pt
     // ========================================================
@@ -2856,7 +2870,7 @@
     }
 
     // ========================================================
-    // 📍 ページ番号ジャンプモーダル
+    // ページ番号ジャンプモーダル
     // ========================================================
     function openJumpPageModal() {
       const total = combinedPages.length;
@@ -2909,7 +2923,7 @@
     }
 
     // ========================================================
-    // 🌟 スクロール画面のまま直接黒塗りできる仮想スクロール
+    // スクロール画面のまま直接黒塗りできる仮想スクロール
     // - IntersectionObserverで可視領域のみオンデマンド高精細描画
     // - 各カード上で直接指やマウスでドラッグ黒塗り可能！
     // - 200枚超でもメモリは常に15MB以下でSafariクラッシュ完全ゼロ！
@@ -2953,7 +2967,7 @@
         return [Math.floor(pageW * userZoomFactor), Math.floor(pageH * userZoomFactor)];
       };
 
-      // ★ スクロール一覧でも文字がくっきり読める高精細Retina解像度！
+      // スクロール一覧でも文字がくっきり読める高精細Retina解像度！
       const dpr = Math.min(2.0, Math.max(1.5, window.devicePixelRatio || 2.0));
 
       updateToolbarInfo();
@@ -3080,7 +3094,7 @@
     }
 
     // ========================================================
-    // ✏️ 各カード上で直接黒塗りできるポインタ操作
+    // 各カード上で直接黒塗りできるポインタ操作
     // ========================================================
     function attachCardRedactEvents(canvas, pIdx, box, cssW, cssH, dpr) {
       let isSelecting = false;
@@ -3166,7 +3180,7 @@
     }
 
     // ========================================================
-    // ↩️ 直前の黒塗りを取消 ＆ 🗑 全消去
+    // 直前の黒塗りを取消 ＆ 全消去
     // ========================================================
     function undoRedaction() {
       // 最も新しく追加された黒塗りを検索して取り消す
@@ -3421,13 +3435,13 @@
         // 完成作品は、この端末のアーカイブに残す（あとで一覧から、保存・共有・圧縮ができる）
         const archived = await archiveAutoSave(blob, fileName, rawIssueName, total);
         const note = document.getElementById('archiveSavedNote');
-        if (note) note.textContent = archived ? '📚 アーカイブに保存しました（この端末のブラウザ内）' : '';
+        if (note) note.textContent = archived ? 'アーカイブに保存しました（この端末のブラウザ内）' : '';
 
         // 発行完了に伴い、保持していた一時データは自動消去
         clearSavedStateInIndexedDB();
 
         if (progressModal) progressModal.style.display = 'none';
-        showToast("発行完了！🎉", "✅");
+        showToast("発行完了！", "✅");
 
         // 完了モーダルを表示
         openDownloadModal(blob, blobUrl, fileName);
@@ -3477,7 +3491,7 @@
       document.getElementById('afterwordDate').value = `${y}年${m}月${d}日発行`;
       refreshPreview();
       switchMobileTab('files');
-      showToast("新しい冊子を作成できます ✨", "📄");
+      showToast("新しい冊子を作成できます", "📄");
     }
 
     function downloadPdfDirect() {
@@ -3490,7 +3504,7 @@
       setTimeout(() => {
         if (link.parentNode) document.body.removeChild(link);
       }, 1000);
-      showToast("保存を開始しました 📥", "📄");
+      showToast("保存を開始しました", "📄");
     }
 
     function openLineApp() {
@@ -3559,19 +3573,19 @@
   <div id="toolsModal" class="tool-overlay" style="display:none;" onclick="if(event.target === this) closeTools()">
     <div class="tool-card">
       <div class="tool-head">
-        <span>🧰 PDFツール</span>
-        <button type="button" class="btn-icon" onclick="closeTools()">✕ 閉じる</button>
+        <span><svg class="ic" aria-hidden="true"><use href="#i-toolbox"/></svg> PDFツール</span>
+        <button type="button" class="btn-icon" onclick="closeTools()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg> 閉じる</button>
       </div>
       <div class="tool-tabs" id="toolTabs">
-        <button type="button" class="tool-tab" data-tab="split" onclick="switchToolTab('split')">✂ 分割（切り出し）</button>
-        <button type="button" class="tool-tab" data-tab="compress" onclick="switchToolTab('compress')">🗜 圧縮</button>
-        <button type="button" class="tool-tab" data-tab="archive" onclick="switchToolTab('archive')">📚 アーカイブ</button>
+        <button type="button" class="tool-tab" data-tab="split" onclick="switchToolTab('split')"><svg class="ic" aria-hidden="true"><use href="#i-scissors"/></svg> 分割（切り出し）</button>
+        <button type="button" class="tool-tab" data-tab="compress" onclick="switchToolTab('compress')"><svg class="ic" aria-hidden="true"><use href="#i-compress"/></svg> 圧縮</button>
+        <button type="button" class="tool-tab" data-tab="archive" onclick="switchToolTab('archive')"><svg class="ic" aria-hidden="true"><use href="#i-archive"/></svg> アーカイブ</button>
       </div>
       <div class="tool-body">
         <!-- 対象のPDF（分割・並び替え・圧縮で共通） -->
         <div id="toolSrc" class="tool-src">
           <div class="tool-row" style="margin:0 0 6px;">
-            <button type="button" class="tool-btn" onclick="document.getElementById('toolFileInput').click()">📄 PDFを選ぶ</button>
+            <button type="button" class="tool-btn" onclick="document.getElementById('toolFileInput').click()"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg> PDFを選ぶ</button>
             <input type="file" id="toolFileInput" accept="application/pdf,.pdf" style="display:none" onchange="tlPickFile(this.files); this.value='';">
             <select id="toolBodySelect" class="form-select" style="flex:1; min-width:150px;" onchange="tlPickFromBody(this.value)"></select>
           </div>
@@ -3580,7 +3594,7 @@
 
         <!-- 分割（編集できるように、ページを切り出す） -->
         <div class="tool-pane" id="pane-split" style="display:none;">
-          <h4>✂ ページを切り出す</h4>
+          <h4><svg class="ic" aria-hidden="true"><use href="#i-scissors"/></svg> ページを切り出す</h4>
           <div class="tool-note">編集中のPDFや、アーカイブのPDFから、切り出したいページをタップして選びます（複数も可）。<br>・<b>編集中の本文</b>から切り出すと、その本文が、その場で分かれます。切り出したページは、1つの独立した本文として、並び替えや黒塗りができます。<br>・それ以外（表紙・裏表紙・アーカイブ・選んだPDF）から切り出すと、選んだページが、新しい本文として最後に追加されます。</div>
           <div class="tool-row">
             <button type="button" class="tool-sm" onclick="tlSplitAll(true)">すべて選ぶ</button>
@@ -3588,13 +3602,13 @@
             <span id="splitInfo" style="font-size:0.78rem; color:#64748b;"></span>
           </div>
           <div class="pg-grid" id="splitGrid"></div>
-          <div class="tool-row"><button type="button" class="tool-btn green" id="btnSplitCut" onclick="tlSplitCut()" disabled>✂ 選んだページを切り出す</button></div>
+          <div class="tool-row"><button type="button" class="tool-btn green" id="btnSplitCut" onclick="tlSplitCut()" disabled><svg class="ic" aria-hidden="true"><use href="#i-scissors"/></svg> 選んだページを切り出す</button></div>
           <div id="splitResult"></div>
         </div>
 
         <!-- 圧縮 -->
         <div class="tool-pane" id="pane-compress" style="display:none;">
-          <h4>🗜 PDFのサイズを小さくする</h4>
+          <h4><svg class="ic" aria-hidden="true"><use href="#i-compress"/></svg> PDFのサイズを小さくする</h4>
           <div class="tool-note" style="background:#ecfdf5; border-color:#a7f3d0; color:#065f46;">文字は、そのまま（拡大してもきれいで、選択・検索もできます）。PDFの中の<b>写真・画像だけ</b>を軽くします。</div>
           <div class="tool-row" style="flex-direction:column; align-items:flex-start;">
             <label><input type="radio" name="cmpQ" value="high"> きれい優先 — 画像を高画質のまま（あまり小さくならない）</label>
@@ -3602,7 +3616,7 @@
             <label><input type="radio" name="cmpQ" value="low"> 小さく — 画像を少し粗くして、もっと軽く</label>
           </div>
           <label style="font-size:0.78rem; color:#92400e;"><input type="checkbox" id="cmpRaster"> 強力モード：ページ全体を画像にして作り直す（それでも大きいときの最終手段。文字が少しぼやけ、選択できなくなります）</label>
-          <div class="tool-row"><button type="button" class="tool-btn" id="btnCompress" onclick="tlDoCompress()">🗜 圧縮する</button></div>
+          <div class="tool-row"><button type="button" class="tool-btn" id="btnCompress" onclick="tlDoCompress()"><svg class="ic" aria-hidden="true"><use href="#i-compress"/></svg> 圧縮する</button></div>
           <div class="tool-prog" id="cmpProgWrap" style="display:none;"><div id="cmpProg"></div></div>
           <div id="cmpStatus" style="font-size:0.8rem; color:#475569;"></div>
           <div id="compressResult"></div>
@@ -3610,7 +3624,7 @@
 
         <!-- アーカイブ -->
         <div class="tool-pane" id="pane-archive" style="display:none;">
-          <h4>📚 完成した作品のアーカイブ</h4>
+          <h4><svg class="ic" aria-hidden="true"><use href="#i-archive"/></svg> 完成した作品のアーカイブ</h4>
           <div class="tool-note">完成版を発行すると、自動でここに残ります。このパソコン（ブラウザ）の中だけに保存され、ネットには送られません。ブラウザの閲覧データを消すと、アーカイブも消えます。大事なPDFは、別に保存しておいてください。</div>
           <div class="tool-row">
             <label style="font-size:0.8rem;"><input type="checkbox" id="archAuto" onchange="tlArchAutoChange(this.checked)"> 発行したら、自動でアーカイブに残す</label>
@@ -3629,7 +3643,7 @@
 
   <script>
     // ========================================================
-    // 🧰 目次・並び替え・分割・圧縮・アーカイブ
+    // 目次・並び替え・分割・圧縮・アーカイブ
     // ========================================================
     const tlEsc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const tlSizeText = (n) => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
@@ -3791,10 +3805,10 @@
       el.innerHTML =
         items.map((it, i) => `<div class="tool-item"><div><div class="nm">${tlEsc(it.name)}</div><div class="meta">${tlEsc(it.meta || '')}　${tlSizeText(it.blob.size)}</div></div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="tool-sm" onclick="tlResultAct(${base + i}, 'save')">📥 保存</button>
-            <button type="button" class="tool-sm" onclick="tlResultAct(${base + i}, 'share')">📤 共有</button>
-            <button type="button" class="tool-sm" onclick="tlResultAct(${base + i}, 'body')">➕ 本文に追加</button>
-            <button type="button" class="tool-sm" onclick="tlResultAct(${base + i}, 'archive')">📚 アーカイブへ</button>
+            <button type="button" class="tool-sm" onclick="tlResultAct(${base + i}, 'save')"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> 保存</button>
+            <button type="button" class="tool-sm" onclick="tlResultAct(${base + i}, 'share')"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> 共有</button>
+            <button type="button" class="tool-sm" onclick="tlResultAct(${base + i}, 'body')"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> 本文に追加</button>
+            <button type="button" class="tool-sm" onclick="tlResultAct(${base + i}, 'archive')"><svg class="ic" aria-hidden="true"><use href="#i-archive"/></svg> アーカイブへ</button>
           </div></div>`).join('');
     }
     async function tlResultAct(i, act) {
@@ -3856,13 +3870,13 @@
         if (seq !== _toolLoadSeq) { try { doc.destroy(); } catch (e) {} return; }
         if (toolDoc) { try { toolDoc.destroy(); } catch (e) {} }
         toolFile = file; toolDoc = doc; toolPageCount = doc.numPages;
-        info.textContent = `📄 ${file.name}　（${toolPageCount}ページ・${tlSizeText(file.size)}）`;
+        info.textContent = `<svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg> ${file.name}　（${toolPageCount}ページ・${tlSizeText(file.size)}）`;
         ['splitResult', 'compressResult'].forEach(id => { document.getElementById(id).innerHTML = ''; });
         tlSplitInit();
         document.getElementById('cmpStatus').textContent = '';
       } catch (e) {
         console.error(e);
-        info.textContent = '⚠ このPDFを開けませんでした（パスワード付き・壊れたファイルの可能性）';
+        info.textContent = 'このPDFを開けませんでした（パスワード付き・壊れたファイルの可能性）';
       }
     }
     function switchToolTab(tab) {
@@ -4215,12 +4229,12 @@
         const when = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
         html += `<div class="tool-item"><div><div class="nm">${tlEsc(r.issue ? '〜' + r.issue + '〜 ' : '')}${tlEsc(r.name)}</div><div class="meta">${when} 保存　${r.pages ? r.pages + 'ページ　' : ''}${tlSizeText(r.size || 0)}</div></div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="tool-sm" onclick="tlArchAct(${r.id}, 'save')">📥 保存</button>
-            <button type="button" class="tool-sm" onclick="tlArchAct(${r.id}, 'share')">📤 共有</button>
-            <button type="button" class="tool-sm" onclick="tlArchAct(${r.id}, 'open')">📄 開く</button>
-            <button type="button" class="tool-sm" onclick="tlArchAct(${r.id}, 'compress')">🗜 圧縮</button>
-            <button type="button" class="tool-sm" onclick="tlArchAct(${r.id}, 'rename')">✏ 名前</button>
-            <button type="button" class="tool-sm danger" onclick="tlArchAct(${r.id}, 'delete')">🗑 削除</button>
+            <button type="button" class="tool-sm" onclick="tlArchAct(${r.id}, 'save')"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> 保存</button>
+            <button type="button" class="tool-sm" onclick="tlArchAct(${r.id}, 'share')"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> 共有</button>
+            <button type="button" class="tool-sm" onclick="tlArchAct(${r.id}, 'open')"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg> 開く</button>
+            <button type="button" class="tool-sm" onclick="tlArchAct(${r.id}, 'compress')"><svg class="ic" aria-hidden="true"><use href="#i-compress"/></svg> 圧縮</button>
+            <button type="button" class="tool-sm" onclick="tlArchAct(${r.id}, 'rename')"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg> 名前</button>
+            <button type="button" class="tool-sm danger" onclick="tlArchAct(${r.id}, 'delete')"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> 削除</button>
           </div></div>`;
       });
       list.innerHTML = html;
