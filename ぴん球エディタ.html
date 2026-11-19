@@ -13,7 +13,9 @@
   
   <base target="_top">
   <!-- ライブラリ読み込み（CDN優先、ローカルフォールバック） -->
-  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <!-- 接続先を cdnjs 1か所に集約（接続・TLS確立を1回に）。失敗時のみ同梱ファイルへ切替 -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
     if (typeof PDFLib === 'undefined') {
@@ -780,6 +782,188 @@
 
     /* 執筆依頼は、別のページ（共有保存つき）に移した。ここは、そこへの入口 */
     .wr-open-btn { background:#334155; color:#f8fafc; border:1px solid #64748b; border-radius:8px; padding:5px 10px; font-size:0.78rem; font-weight:700; cursor:pointer; white-space:nowrap; text-decoration:none; display:inline-block; }
+
+    /* ============================================================
+       Apple Design 仕上げ（既存の構造・機能はそのまま、見た目と手触りだけ上書き）
+       - 応答: 押した瞬間に反応（:active）  - 素材: 半透明＋ぼかし
+       - 動き: 減速のみ・オーバーシュートなし
+       - 配慮: 視差/透明度/コントラストの各設定に追従
+       ============================================================ */
+    :root {
+      --primary: #0a84ff;
+      --primary-hover: #0071e3;
+      --success: #30b350;
+      --success-hover: #248a3d;
+      --danger: #ff3b30;
+      --bg: #f2f2f7;
+      --card: #ffffff;
+      --text: #1c1c1e;
+      --text-muted: #6e6e73;
+      --border: rgba(60, 60, 67, 0.16);
+      --radius-s: 8px;
+      --radius-m: 12px;
+      --radius-l: 18px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --material: rgba(255, 255, 255, 0.72);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: 0.005em;
+      line-height: 1.5;
+    }
+
+    /* ヘッダー: 半透明の素材 */
+    header {
+      background: var(--material);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      color: var(--text);
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
+    header .badge { background: rgba(10, 132, 255, 0.12); color: var(--primary); font-weight: 600; padding: 2px 8px; }
+
+    .mobile-tab-bar {
+      background: var(--material);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      padding: 6px 10px;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-tab-btn { border: none; border-radius: var(--radius-s); padding: 8px 4px; transition: background-color .2s var(--ease-out), color .2s; }
+    .mobile-tab-btn.active { background: rgba(10, 132, 255, 0.12); color: var(--primary); border: none; }
+
+    /* 左ペイン: グループ化された角丸カード */
+    .left-pane { background: var(--bg); border-right: 1px solid var(--border); }
+    .scroll-content { padding: 16px 14px; gap: 14px; }
+    .section-card {
+      border: none;
+      border-radius: var(--radius-l);
+      padding: 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+    .section-title { font-size: 0.95rem; font-weight: 700; color: var(--text); letter-spacing: -0.01em; margin-bottom: 10px; }
+
+    .drop-zone {
+      border: 1.5px dashed rgba(60, 60, 67, 0.3);
+      border-radius: var(--radius-m);
+      background: rgba(120, 120, 128, 0.06);
+      transition: background-color .2s var(--ease-out), border-color .2s var(--ease-out), transform .2s var(--ease-out);
+    }
+    .drop-zone:hover, .drop-zone.dragover { border-color: var(--primary); background: rgba(10, 132, 255, 0.08); }
+    .drop-zone:active { transform: scale(0.985); }
+    .drop-zone.dragover { transform: scale(1.01); }
+    .drop-zone .btn-select { background: rgba(10, 132, 255, 0.12); color: var(--primary); border-radius: 9999px; padding: 6px 16px; }
+
+    .file-item, .body-item, .comment-card { background: rgba(120, 120, 128, 0.08); border: none; border-radius: var(--radius-m); }
+    .body-item { padding: 8px 10px; transition: background-color .15s; }
+    .btn-icon { border-radius: var(--radius-s); min-width: 32px; min-height: 32px; transition: background-color .15s, transform .12s var(--ease-out); }
+    .btn-icon:active { transform: scale(0.92); }
+
+    .form-input, .form-textarea, .form-select {
+      border: 1px solid transparent;
+      background: rgba(120, 120, 128, 0.1);
+      border-radius: var(--radius-s);
+      padding: 9px 10px;
+      font-size: 16px;
+      transition: background-color .15s, border-color .15s, box-shadow .15s;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      outline: none; background: #fff; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.2);
+    }
+
+    /* ボタン: 押した瞬間に縮む。押下は即座、離す動きだけ滑らかに */
+    .btn-main, .btn-secondary, .tool-btn, .tool-sm, .tool-open-btn, .wr-open-btn, .page-nav-btn, .btn-mode, .btn-redact-action, .btn-zoom-preset, .sort-bar button {
+      transition: transform .35s var(--ease-out), background-color .15s, opacity .15s, box-shadow .2s;
+      -webkit-user-select: none; user-select: none;
+    }
+    .btn-main:active, .btn-secondary:active, .tool-btn:active, .tool-sm:active, .tool-open-btn:active, .wr-open-btn:active,
+    .page-nav-btn:active, .btn-mode:active, .btn-redact-action:active, .btn-zoom-preset:active, .sort-bar button:active {
+      transform: scale(0.96);
+      transition-duration: .08s;
+    }
+    button:focus-visible, [tabindex]:focus-visible, a:focus-visible {
+      outline: 3px solid rgba(10, 132, 255, 0.55); outline-offset: 2px;
+    }
+
+    .action-bar {
+      background: var(--material);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+    .btn-main { border-radius: 14px; padding: 13px 16px; font-size: 1rem; letter-spacing: -0.005em; box-shadow: 0 2px 8px rgba(48, 179, 80, 0.3); }
+    .btn-secondary { background: rgba(120, 120, 128, 0.14); color: var(--text); border-radius: 10px; padding: 9px 14px; }
+    .tool-btn { background: var(--primary); border-radius: 10px; padding: 10px 16px; }
+    .tool-btn.sub { background: rgba(120, 120, 128, 0.14); color: var(--text); }
+    .tool-sm, .sort-bar button { background: rgba(120, 120, 128, 0.12); border: none; border-radius: 9999px; padding: 6px 12px; color: var(--text); }
+    .tool-sm.danger { color: var(--danger); }
+    .tool-open-btn, .wr-open-btn { background: rgba(120, 120, 128, 0.14); color: var(--text); border: none; border-radius: 9999px; padding: 6px 14px; }
+
+    /* 右ペイン: 深いグレー + 半透明ツールバー */
+    .right-pane { background: #2c2c2e; }
+    .preview-toolbar {
+      background: rgba(28, 28, 30, 0.72);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .toolbar-mode-group { background: rgba(118, 118, 128, 0.32); border-radius: 10px; padding: 2px; gap: 2px; }
+    .btn-mode { border: none; border-radius: 8px; background: transparent; }
+    .btn-mode.active { background: rgba(255, 255, 255, 0.22); color: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+    .btn-mode.active-redact { background: var(--danger); color: #fff; }
+    .page-scroll-card .canvas-slot { border-radius: 6px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35); }
+
+    /* シート/モーダル: 暗転 + ぼかしで背景を後ろへ */
+    .modal-overlay, .tool-overlay {
+      background: rgba(0, 0, 0, 0.38);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    .modal-card, .tool-card { border-radius: 22px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3); }
+    .tool-card { animation: sheetIn .38s var(--ease-out); }
+    @keyframes sheetIn { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .tool-head { font-size: 1.05rem; letter-spacing: -0.01em; border-bottom: 1px solid var(--border); padding: 12px 16px; }
+    .tool-tabs { border-bottom: 1px solid var(--border); }
+    .tool-tab { border-bottom-width: 2px; border-radius: 6px 6px 0 0; }
+    .tool-note, .tool-src { border: none; background: rgba(120, 120, 128, 0.08); border-radius: var(--radius-m); }
+    .tool-warn { background: rgba(255, 159, 10, 0.14); color: #8a5300; }
+    .tool-prog { height: 6px; background: rgba(120, 120, 128, 0.2); }
+    .tool-prog > div { transition: width .25s var(--ease-out); }
+    .pg-item { border: 2px solid transparent; background: rgba(120, 120, 128, 0.08); border-radius: var(--radius-m); transition: transform .2s var(--ease-out), border-color .15s, background-color .15s; }
+    .pg-item:active { transform: scale(0.96); }
+    .pg-item.sel { border-color: var(--primary); background: rgba(10, 132, 255, 0.12); box-shadow: none; }
+
+    #toast {
+      background: rgba(28, 28, 30, 0.82);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border-radius: 9999px;
+    }
+
+    /* ---- アクセシビリティ設定への追従 ---- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+      .btn-main:active, .btn-secondary:active, .tool-btn:active, .tool-sm:active, .page-nav-btn:active,
+      .btn-mode:active, .drop-zone:active, .pg-item:active, .btn-icon:active { transform: none; }
+      .tool-card { animation: none; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      header, .mobile-tab-bar, .action-bar { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .preview-toolbar { background: #1c1c1e; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .modal-overlay, .tool-overlay { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 0, 0, 0.6); }
+    }
+    @media (prefers-contrast: more) {
+      :root { --border: rgba(0, 0, 0, 0.5); }
+      .section-card { border: 1px solid var(--border); }
+      .form-input, .form-textarea, .form-select { border-color: var(--border); }
+    }
   </style>
 </head>
 <body>
@@ -1160,8 +1344,10 @@
     const ARCHIVE_STORE = 'archive';
     const STORE_NAME = 'projectData';
 
+    let _dbPromise = null;
     function openIndexedDB() {
-      return new Promise((resolve, reject) => {
+      if (_dbPromise) return _dbPromise;
+      _dbPromise = new Promise((resolve, reject) => {
         const req = indexedDB.open(DB_NAME, DB_VERSION);
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
@@ -1172,10 +1358,27 @@
             db.createObjectStore(ARCHIVE_STORE, { keyPath: 'id', autoIncrement: true });
           }
         };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          const db = req.result;
+          db.onversionchange = () => { db.close(); _dbPromise = null; };
+          db.onclose = () => { _dbPromise = null; };
+          resolve(db);
+        };
+        req.onerror = () => { _dbPromise = null; reject(req.error); };
       });
+      return _dbPromise;
     }
+
+    // ファイル本体（大きい）は、追加・削除・並べ替えがあったときだけ書く。黒塗り・文字入力では書かない
+    const _fileUidMap = new WeakMap();
+    let _fileUidSeq = 0;
+    function fileUid(f) {
+      if (!f) return '-';
+      let id = _fileUidMap.get(f);
+      if (!id) { id = ++_fileUidSeq; _fileUidMap.set(f, id); }
+      return id;
+    }
+    let _lastFilesSig = null;
 
     let saveTimeout = null;
     function debounceSaveState() {
@@ -1191,33 +1394,35 @@
         const tx = db.transaction(STORE_NAME, 'readwrite');
         const store = tx.objectStore(STORE_NAME);
 
-        const stateData = {
-          cover: coverFile ? { name: coverFile.name, file: coverFile } : null,
-          body: bodyFiles.map(b => ({ name: b.name, file: b.file })),
-          backCover: backCoverFile ? { name: backCoverFile.name, file: backCoverFile } : null,
+        const filesSig = [fileUid(coverFile), fileUid(backCoverFile),
+          bodyFiles.map(b => fileUid(b.file) + ':' + b.name).join(','),
+          afterwordImages.map(i => fileUid(i.file)).join(',')].join('|');
+        if (filesSig !== _lastFilesSig) {
+          store.put({
+            cover: coverFile ? { name: coverFile.name, file: coverFile } : null,
+            body: bodyFiles.map(b => ({ name: b.name, file: b.file })),
+            backCover: backCoverFile ? { name: backCoverFile.name, file: backCoverFile } : null,
+            afterwordFiles: afterwordImages.map(item => ({ id: item.id, name: item.file.name, file: item.file }))
+          }, 'files');
+          _lastFilesSig = filesSig;
+        }
+
+        store.put({
+          split: true,
           redactions: redactions,
           comments: comments,
-          afterwordImages: afterwordImages.map(item => ({
-            id: item.id,
-            name: item.file.name,
-            file: item.file,
-            x: item.x,
-            y: item.y,
-            w: item.w,
-            h: item.h
-          })),
+          afterwordImages: afterwordImages.map(item => ({ id: item.id, x: item.x, y: item.y, w: item.w, h: item.h })),
           afterwordIssueName: document.getElementById('afterwordIssueName')?.value || '',
           afterwordDate: document.getElementById('afterwordDate')?.value || '',
           afterwordPublisher: document.getElementById('afterwordPublisher')?.value || '',
           selectedPaperSize: document.getElementById('selectPaperSize')?.value || 'A4',
           tocText: document.getElementById('tocText')?.value || '',
           savedAt: Date.now()
-        };
-
-        store.put(stateData, 'current');
+        }, 'current');
         const ind = document.getElementById('saveStatusIndicator');
         if (ind) ind.textContent = `💾 保存済み (${new Date().toLocaleTimeString()})`;
       } catch (err) {
+        _lastFilesSig = null;
         console.warn("IndexedDB保存失敗:", err);
       }
     }
@@ -1225,13 +1430,22 @@
     async function loadStateFromIndexedDB() {
       try {
         const db = await openIndexedDB();
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.get('current');
-        return new Promise((resolve) => {
+        const store = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME);
+        const get = (k) => new Promise((resolve) => {
+          const req = store.get(k);
           req.onsuccess = () => resolve(req.result);
           req.onerror = () => resolve(null);
         });
+        const [meta, files] = await Promise.all([get('current'), get('files')]);
+        if (!meta) return null;
+        if (!meta.split) return meta;   // 旧形式（ファイルも同じ場所に入っている）
+        if (!files) return { ...meta, afterwordImages: [] };
+        const awMap = new Map((files.afterwordFiles || []).map(a => [a.id, a.file]));
+        return {
+          ...meta,
+          cover: files.cover, body: files.body, backCover: files.backCover,
+          afterwordImages: (meta.afterwordImages || []).map(a => ({ ...a, file: awMap.get(a.id) }))
+        };
       } catch (e) {
         return null;
       }
@@ -1242,6 +1456,8 @@
         const db = await openIndexedDB();
         const tx = db.transaction(STORE_NAME, 'readwrite');
         tx.objectStore(STORE_NAME).delete('current');
+        tx.objectStore(STORE_NAME).delete('files');
+        _lastFilesSig = null;
         const ind = document.getElementById('saveStatusIndicator');
         if (ind) ind.textContent = '🗑 発行完了により一時データ消去済み';
       } catch (e) {}
@@ -2156,14 +2372,21 @@
       return document.getElementById('selectPaperSize').value === 'AUTO';
     }
 
-    // 「元の縦横のまま」のとき、横長の元ページならA4横の大きさを返す（それ以外は undefined = 全体の用紙サイズ）
-    async function autoPageSize(pdf, pageNum) {
-      if (!isAutoOrientation()) return undefined;
+    // PDF（または画像）のページを combinedPages に積む。「元の縦横のまま」のとき、横長のページだけA4横
+    async function pushFilePages(type, file, name) {
+      if (isImageFile(file)) {
+        combinedPages.push({ type, file, isImage: true, name });
+        return;
+      }
       try {
-        const vp = (await pdf.getPage(pageNum)).getViewport({ scale: 1.0 });
-        if (vp.width > vp.height * 1.02) return [841.89, 595.28];
-      } catch (e) {}
-      return undefined;
+        const auto = isAutoOrientation();
+        const meta = await getPdfMeta(file, auto);
+        for (let i = 1; i <= meta.numPages; i++) {
+          combinedPages.push({ type, file, pageIndex: i, name, size: (auto && meta.landscape[i - 1]) ? [841.89, 595.28] : undefined });
+        }
+      } catch (e) {
+        console.error(e);
+      }
     }
 
     // このページの用紙サイズ [幅, 高さ]（pt）
@@ -2175,56 +2398,17 @@
       [targetPdfWidth, targetPdfHeight] = getSelectedPaperSize();
       combinedPages = [];
 
-      if (coverFile) {
-        if (isImageFile(coverFile)) {
-          combinedPages.push({ type: '表紙', file: coverFile, isImage: true, name: coverFile.name });
-        } else {
-          try {
-            const pdf = await getOrLoadPdfDoc(coverFile);
-            for (let i = 1; i <= pdf.numPages; i++) {
-              combinedPages.push({ type: '表紙', file: coverFile, pageIndex: i, name: coverFile.name, size: await autoPageSize(pdf, i) });
-            }
-          } catch (e) {
-            console.error(e);
-          }
-        }
-      }
+      if (coverFile) await pushFilePages('表紙', coverFile, coverFile.name);
 
       combinedPages.push({ type: '目次', name: '指定様式' });   // 目次は、いつも表紙の次
 
-      for (let item of bodyFiles) {
-        if (isImageFile(item.file)) {
-          combinedPages.push({ type: '本文', file: item.file, isImage: true, name: item.name });
-        } else {
-          try {
-            const pdf = await getOrLoadPdfDoc(item.file);
-            for (let i = 1; i <= pdf.numPages; i++) {
-              combinedPages.push({ type: '本文', file: item.file, pageIndex: i, name: item.name, size: await autoPageSize(pdf, i) });
-            }
-          } catch (e) {
-            console.error(e);
-          }
-        }
-      }
+      for (const item of bodyFiles) await pushFilePages('本文', item.file, item.name);
 
       if (document.getElementById('chkAfterword').checked) {
         combinedPages.push({ type: '編集後記', name: '指定様式' });
       }
 
-      if (backCoverFile) {
-        if (isImageFile(backCoverFile)) {
-          combinedPages.push({ type: '裏表紙', file: backCoverFile, isImage: true, name: backCoverFile.name });
-        } else {
-          try {
-            const pdf = await getOrLoadPdfDoc(backCoverFile);
-            for (let i = 1; i <= pdf.numPages; i++) {
-              combinedPages.push({ type: '裏表紙', file: backCoverFile, pageIndex: i, name: backCoverFile.name, size: await autoPageSize(pdf, i) });
-            }
-          } catch (e) {
-            console.error(e);
-          }
-        }
-      }
+      if (backCoverFile) await pushFilePages('裏表紙', backCoverFile, backCoverFile.name);
 
       remapRedactionsTo(combinedPages);   // 目次の追加・並び替え・削除でページの番号が動いても、黒塗りは同じページについて回る
 
@@ -2303,32 +2487,76 @@
     // - PDFも画像も物理解像度で直接ラスタライズし、くっきり高精細
     // - 300枚超対応: LRUキャッシュで開くPDFドキュメントを常時5件以下に抑制
     // ========================================================
-    const globalPdfDocCache = new Map();
+    const globalPdfDocCache = new Map();   // file -> Promise<PDFDocumentProxy>（同時要求は1回の読込にまとめる）
 
-    async function getOrLoadPdfDoc(file) {
-      if (globalPdfDocCache.has(file)) {
-        return globalPdfDocCache.get(file);
+    function getOrLoadPdfDoc(file) {
+      const hit = globalPdfDocCache.get(file);
+      if (hit) {                       // LRU: 使ったものを末尾へ
+        globalPdfDocCache.delete(file);
+        globalPdfDocCache.set(file, hit);
+        return hit;
       }
-      // メモリ節約: キャッシュ上限（5件）を超えたら最古のPDFドキュメントを破棄
       if (globalPdfDocCache.size >= 5) {
         const oldestKey = globalPdfDocCache.keys().next().value;
-        const oldDoc = globalPdfDocCache.get(oldestKey);
-        if (oldDoc && oldDoc.destroy) {
-          try { oldDoc.destroy(); } catch (e) {}
-        }
+        const old = globalPdfDocCache.get(oldestKey);
         globalPdfDocCache.delete(oldestKey);
+        old.then(d => { try { d.destroy(); } catch (e) {} }, () => {});
       }
-      const ab = await file.arrayBuffer();
-      const pdfDoc = await pdfjsLib.getDocument({ data: ab }).promise;
-      globalPdfDocCache.set(file, pdfDoc);
-      return pdfDoc;
+      const p = (async () => {
+        const ab = await file.arrayBuffer();
+        return pdfjsLib.getDocument({ data: ab }).promise;
+      })();
+      p.catch(() => { if (globalPdfDocCache.get(file) === p) globalPdfDocCache.delete(file); });
+      globalPdfDocCache.set(file, p);
+      return p;
+    }
+
+    // ページ数・向きは一度調べたら覚える（並べ替え・文字入力のたびにPDFを読み直さない）
+    const pdfMetaCache = new WeakMap();   // file -> { numPages, landscape: bool[]|null }
+    async function getPdfMeta(file, needOrientation) {
+      let m = pdfMetaCache.get(file);
+      if (m && (!needOrientation || m.landscape)) return m;
+      const pdf = await getOrLoadPdfDoc(file);
+      m = { numPages: pdf.numPages, landscape: m ? m.landscape : null };
+      if (needOrientation && !m.landscape) {
+        m.landscape = [];
+        for (let i = 1; i <= pdf.numPages; i++) {
+          try {
+            const pg = await pdf.getPage(i);
+            const vp = pg.getViewport({ scale: 1.0 });
+            m.landscape.push(vp.width > vp.height * 1.02);
+            if (pg.cleanup) pg.cleanup();
+          } catch (e) { m.landscape.push(false); }
+        }
+      }
+      pdfMetaCache.set(file, m);
+      return m;
+    }
+
+    // 描画は同時2件まで（スクロールで一気に画面に入っても、CPUとメモリを使い切らない）
+    const _renderQueue = [];
+    let _renderActive = 0;
+    function queueRender(task) {
+      return new Promise((resolve) => {
+        _renderQueue.push({ task, resolve });
+        pumpRenderQueue();
+      });
+    }
+    function pumpRenderQueue() {
+      while (_renderActive < 2 && _renderQueue.length) {
+        const { task, resolve } = _renderQueue.shift();
+        _renderActive++;
+        Promise.resolve().then(task).catch(e => console.warn(e)).then(() => {
+          _renderActive--;
+          resolve();
+          pumpRenderQueue();
+        });
+      }
     }
 
     function clearPdfDocCache() {
-      for (let [k, doc] of globalPdfDocCache.entries()) {
-        if (doc && doc.destroy) {
-          try { doc.destroy(); } catch (e) {}
-        }
+      for (const p of globalPdfDocCache.values()) {
+        p.then(d => { try { d.destroy(); } catch (e) {} }, () => {});
       }
       globalPdfDocCache.clear();
     }
@@ -2788,8 +3016,10 @@
               const txt = slot.querySelector('span');
               if (txt) txt.remove();
 
-              renderPageContent(combinedPages[pIdx], pIdx, canvas, cssW, cssH, dpr).then(() => {
-                if (combinedPages[pIdx] && combinedPages[pIdx].type === '編集後記') {
+              queueRender(async () => {
+                if (!canvas.isConnected) return;   // 待っている間に画面外へ出たページは描かない
+                await renderPageContent(combinedPages[pIdx], pIdx, canvas, cssW, cssH, dpr);
+                if (canvas.isConnected && combinedPages[pIdx] && combinedPages[pIdx].type === '編集後記') {
                   attachAfterwordImageOverlay(slot, cssW, cssH);
                 }
               });
