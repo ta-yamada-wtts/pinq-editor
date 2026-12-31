@@ -218,6 +218,14 @@
       color: var(--danger);
     }
 
+    .file-actions { display: flex; flex: none; gap: 2px; }
+    .file-actions .btn-icon { white-space: nowrap; }
+    .btn-icon.btn-rot:hover, .btn-icon.btn-rot:active { color: var(--primary); }
+    /* プレビューの表紙・裏表紙の見出しにある「回転」。指で押しやすいよう、上と左右に当たり判定を広げる */
+    .page-rot-btn { position: relative; flex: none; height: 20px; padding: 0 8px; border: none; border-radius: 6px; background: rgba(148, 163, 184, 0.22); color: #e2e8f0; font-size: 0.75rem; line-height: 20px; white-space: nowrap; cursor: pointer; }
+    .page-rot-btn::after { content: ''; position: absolute; inset: -12px -8px -2px; }
+    .page-rot-btn:hover, .page-rot-btn:active { background: rgba(148, 163, 184, 0.4); }
+
     .body-list {
       display: flex;
       flex-direction: column;
@@ -973,7 +981,7 @@
   </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol><symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol><symbol id="i-compress" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></symbol><symbol id="i-toolbox" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol><symbol id="i-vert" viewBox="0 0 24 24"><path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M6 12H5a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-1"/></symbol><symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L20 18M8 16.5L20 6"/></symbol><symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></g></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-7 7c-3 0-4-1.5-6-4.5l-1-2a1.5 1.5 0 0 1 2.500-1.600L8 14"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800zM19 16l.8 2.200L22 19l-2.200.8L19 22l-.8-2.200L16 19l2.200-.8z"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.200v.1"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.600 5.600c3 2 3 5 0 7M18.400 18.400c-3-2-3-5 0-7"/></symbol><symbol id="i-penline" viewBox="0 0 24 24"><path d="M4 21h16"/><path d="M6 17l1-4 8-8a2 2 0 0 1 3 3l-8 8z"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></symbol><symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol><symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol><symbol id="i-compress" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></symbol><symbol id="i-toolbox" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol><symbol id="i-vert" viewBox="0 0 24 24"><path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M6 12H5a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-1"/></symbol><symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L20 18M8 16.5L20 6"/></symbol><symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></g></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-7 7c-3 0-4-1.5-6-4.5l-1-2a1.5 1.5 0 0 1 2.500-1.600L8 14"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800zM19 16l.8 2.200L22 19l-2.200.8L19 22l-.8-2.200L16 19l2.200-.8z"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.200v.1"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol><symbol id="i-rotate" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.600 5.600c3 2 3 5 0 7M18.400 18.400c-3-2-3-5 0-7"/></symbol><symbol id="i-penline" viewBox="0 0 24 24"><path d="M4 21h16"/><path d="M6 17l1-4 8-8a2 2 0 0 1 3 3l-8 8z"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></symbol><symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/></symbol></svg>
 
   <header>
     <h1>
@@ -1014,7 +1022,10 @@
           </div>
           <div id="coverFileDisplay" style="display:none;" class="file-item">
             <span class="file-name" id="coverFileName"></span>
-            <button class="btn-icon" onclick="clearCover()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg> 削除</button>
+            <span class="file-actions">
+              <button type="button" class="btn-icon btn-rot" onclick="rotateCoverPage('cover')" title="右に90°回す"><svg class="ic" aria-hidden="true"><use href="#i-rotate"/></svg> 回転</button>
+              <button class="btn-icon" onclick="clearCover()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg> 削除</button>
+            </span>
           </div>
         </div>
 
@@ -1120,7 +1131,10 @@
           </div>
           <div id="backCoverFileDisplay" style="display:none;" class="file-item">
             <span class="file-name" id="backCoverFileName"></span>
-            <button class="btn-icon" onclick="clearBackCover()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg> 削除</button>
+            <span class="file-actions">
+              <button type="button" class="btn-icon btn-rot" onclick="rotateCoverPage('backCover')" title="右に90°回す"><svg class="ic" aria-hidden="true"><use href="#i-rotate"/></svg> 回転</button>
+              <button class="btn-icon" onclick="clearBackCover()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg> 削除</button>
+            </span>
           </div>
         </div>
 
@@ -1417,6 +1431,7 @@
         store.put({
           split: true,
           redactions: redactions,
+          coverRot: { cover: savedRotOf(coverFile, coverRot.cover), backCover: savedRotOf(backCoverFile, coverRot.backCover) },
           comments: comments,
           afterwordImages: afterwordImages.map(item => ({ id: item.id, x: item.x, y: item.y, w: item.w, h: item.h })),
           afterwordIssueName: document.getElementById('afterwordIssueName')?.value || '',
@@ -1479,6 +1494,7 @@
     let coverFile = null;
     let bodyFiles = [];
     let backCoverFile = null;
+    const coverRot = { cover: 0, backCover: 0 };   // 表紙・裏表紙を右に回した角度（0 / 90 / 180 / 270）
     let combinedPages = [];
     let currentPageIndex = 0;
     let redactions = {};
@@ -1553,6 +1569,9 @@
             document.getElementById('backCoverFileName').textContent = backCoverFile.name;
             document.getElementById('backCoverDropZone').style.display = 'none';
             document.getElementById('backCoverFileDisplay').style.display = 'flex';
+          }
+          if (saved.coverRot) {
+            for (const k of ['cover', 'backCover']) coverRot[k] = [90, 180, 270].includes(saved.coverRot[k]) ? saved.coverRot[k] : 0;
           }
           if (saved.redactions) {
             redactions = saved.redactions;
@@ -2241,6 +2260,7 @@
     function handleCoverSelect(files) {
       if (!files || files.length === 0) return;
       coverFile = files[0];
+      coverRot.cover = 0;
       document.getElementById('coverFileName').textContent = coverFile.name;
       document.getElementById('coverDropZone').style.display = 'none';
       document.getElementById('coverFileDisplay').style.display = 'flex';
@@ -2249,6 +2269,7 @@
     function clearCover() {
       clearPdfDocCache();
       coverFile = null;
+      coverRot.cover = 0;
       document.getElementById('coverInput').value = '';
       document.getElementById('coverDropZone').style.display = 'block';
       document.getElementById('coverFileDisplay').style.display = 'none';
@@ -2330,6 +2351,7 @@
     function handleBackCoverSelect(files) {
       if (!files || files.length === 0) return;
       backCoverFile = files[0];
+      coverRot.backCover = 0;
       document.getElementById('backCoverFileName').textContent = backCoverFile.name;
       document.getElementById('backCoverDropZone').style.display = 'none';
       document.getElementById('backCoverFileDisplay').style.display = 'flex';
@@ -2338,10 +2360,62 @@
     function clearBackCover() {
       clearPdfDocCache();
       backCoverFile = null;
+      coverRot.backCover = 0;
       document.getElementById('backCoverInput').value = '';
       document.getElementById('backCoverDropZone').style.display = 'block';
       document.getElementById('backCoverFileDisplay').style.display = 'none';
       debounceRefresh();
+    }
+
+    // 表紙・裏表紙だけ、右に90°ずつ回す（PDFも写真も）。黒塗りは remapRedactionsTo で一緒に回る
+    function rotateCoverPage(key) {
+      if (!(key === 'cover' ? coverFile : backCoverFile)) return;
+      coverRot[key] = (coverRot[key] + 90) % 360;
+      debounceRefresh();
+      const label = key === 'cover' ? '表紙' : '裏表紙';
+      showToast(coverRot[key] ? `${label}を回しました（右に${coverRot[key]}°）` : `${label}を元の向きに戻しました`, '🔄');
+    }
+
+    // 保存する角度は、いまの黒塗りの座標と組になっている（画面に反映ずみの）角度にする
+    function savedRotOf(file, rot) {
+      const p = file && lastLayoutPages.find(x => x.file === file);
+      return p ? (p.rot || 0) : rot;
+    }
+
+    // 回す前の、ページ（または画像）の幅と高さ。黒塗りを回すときに使う
+    const _viewSizeCache = new WeakMap();   // file -> { ページ番号: [幅, 高さ] }
+    async function viewSizeOf(file, pageIndex) {
+      let m = _viewSizeCache.get(file);
+      if (!m) { m = {}; _viewSizeCache.set(file, m); }
+      const k = pageIndex || 0;
+      if (!m[k]) {
+        if (pageIndex) {
+          const vp = (await (await getOrLoadPdfDoc(file)).getPage(pageIndex)).getViewport({ scale: 1.0 });
+          m[k] = [vp.width, vp.height];
+        } else {
+          const img = await loadPreviewImage(file, 1000);
+          m[k] = [img.width, img.height];
+          img.release();
+        }
+      }
+      return m[k];
+    }
+
+    // 画像を、右に rot 度回して、用紙全体を隙間なくカバーするように描く（画面と発行で共通）
+    function drawImageCover(ctx, imgObj, rot, W, H) {
+      const sideways = rot === 90 || rot === 270;
+      const fitS = Math.max(W / (sideways ? imgObj.height : imgObj.width), H / (sideways ? imgObj.width : imgObj.height));
+      const drawW = imgObj.width * fitS;
+      const drawH = imgObj.height * fitS;
+      if (!rot) {
+        ctx.drawImage(imgObj.drawable, (W - drawW) / 2, (H - drawH) / 2, drawW, drawH);
+        return;
+      }
+      ctx.save();
+      ctx.translate(W / 2, H / 2);
+      ctx.rotate(rot * Math.PI / 180);
+      ctx.drawImage(imgObj.drawable, -drawW / 2, -drawH / 2, drawW, drawH);
+      ctx.restore();
     }
 
     let refreshTimeout = null;
@@ -2386,17 +2460,26 @@
       return document.getElementById('selectPaperSize').value === 'AUTO';
     }
 
-    // PDF（または画像）のページを combinedPages に積む。「元の縦横のまま」のとき、横長のページだけA4横
-    async function pushFilePages(type, file, name) {
+    // PDF（または画像）のページを pages に積む。「元の縦横のまま」のとき、横長のページだけA4横
+    // rot は表紙・裏表紙だけが渡す（右に回す角度）。渡さないページは回せない
+    async function pushFilePages(pages, type, file, name, rot) {
+      const canRotate = rot !== undefined;
+      const viewOf = async (pageIndex) => {
+        if (!canRotate) return undefined;
+        try { return await viewSizeOf(file, pageIndex); } catch (e) { return undefined; }
+      };
       if (isImageFile(file)) {
-        combinedPages.push({ type, file, isImage: true, name });
+        pages.push({ type, file, isImage: true, name, rot: rot || 0, canRotate, view: await viewOf(0) });
         return;
       }
       try {
         const auto = isAutoOrientation();
         const meta = await getPdfMeta(file, auto);
         for (let i = 1; i <= meta.numPages; i++) {
-          combinedPages.push({ type, file, pageIndex: i, name, size: (auto && meta.landscape[i - 1]) ? [841.89, 595.28] : undefined });
+          const view = await viewOf(i);
+          const sideways = rot === 90 || rot === 270;
+          const wide = auto && (sideways ? !!view && view[1] > view[0] * 1.02 : meta.landscape[i - 1]);
+          pages.push({ type, file, pageIndex: i, name, size: wide ? [841.89, 595.28] : undefined, rot: rot || 0, canRotate, view });
         }
       } catch (e) {
         console.error(e);
@@ -2408,21 +2491,26 @@
       return (pageInfo && pageInfo.size) ? pageInfo.size : [targetPdfWidth, targetPdfHeight];
     }
 
+    let _refreshSeq = 0;
     async function refreshPreview() {
+      const seq = ++_refreshSeq;
       [targetPdfWidth, targetPdfHeight] = getSelectedPaperSize();
-      combinedPages = [];
+      const pages = [];
 
-      if (coverFile) await pushFilePages('表紙', coverFile, coverFile.name);
+      if (coverFile) await pushFilePages(pages, '表紙', coverFile, coverFile.name, coverRot.cover);
 
-      combinedPages.push({ type: '目次', name: '指定様式' });   // 目次は、いつも表紙の次
+      pages.push({ type: '目次', name: '指定様式' });   // 目次は、いつも表紙の次
 
-      for (const item of bodyFiles) await pushFilePages('本文', item.file, item.name);
+      for (const item of bodyFiles) await pushFilePages(pages, '本文', item.file, item.name);
 
       if (document.getElementById('chkAfterword').checked) {
-        combinedPages.push({ type: '編集後記', name: '指定様式' });
+        pages.push({ type: '編集後記', name: '指定様式' });
       }
 
-      if (backCoverFile) await pushFilePages('裏表紙', backCoverFile, backCoverFile.name);
+      if (backCoverFile) await pushFilePages(pages, '裏表紙', backCoverFile, backCoverFile.name, coverRot.backCover);
+
+      if (seq !== _refreshSeq) return;   // 読み込み中に次の更新が始まったら、そちらに任せる
+      combinedPages = pages;
 
       remapRedactionsTo(combinedPages);   // 目次の追加・並び替え・削除でページの番号が動いても、黒塗りは同じページについて回る
 
@@ -2602,21 +2690,11 @@
         try {
           // プレビュー用画像
           const imgObj = await loadPreviewImage(pageInfo.file, 1600);
-          const imgW = imgObj.width;
-          const imgH = imgObj.height;
-
-          // 用紙全体を隙間なくカバー（Math.max）
-          const fitS = Math.max(actualW / imgW, actualH / imgH);
-          const drawW = imgW * fitS;
-          const drawH = imgH * fitS;
-          const offX = (actualW - drawW) / 2;
-          const offY = (actualH - drawH) / 2;
-
           ctx.save();
           ctx.beginPath();
           ctx.rect(0, 0, actualW, actualH);
           ctx.clip();
-          ctx.drawImage(imgObj.drawable, offX, offY, drawW, drawH);
+          drawImageCover(ctx, imgObj, pageInfo.rot || 0, actualW, actualH);   // 用紙全体を隙間なくカバー
           ctx.restore();
 
           // メモリ即時解放
@@ -2628,7 +2706,8 @@
         try {
           const pdfDoc = await getOrLoadPdfDoc(pageInfo.file);
           const page = await pdfDoc.getPage(pageInfo.pageIndex);
-          const origViewport = page.getViewport({ scale: 1.0 });
+          const rotation = (page.rotate + (pageInfo.rot || 0)) % 360;
+          const origViewport = page.getViewport({ scale: 1.0, rotation });
 
           // 用紙内にセンタリング（Math.min）
           const fitS = Math.min(actualW / origViewport.width, actualH / origViewport.height);
@@ -2640,7 +2719,7 @@
           ctx.save();
           ctx.translate(offX, offY);
           // 物理解像度fitSで直接ラスタライズして文字くっきり！
-          const renderViewport = page.getViewport({ scale: fitS });
+          const renderViewport = page.getViewport({ scale: fitS, rotation });
           await page.render({ canvasContext: ctx, viewport: renderViewport }).promise;
           ctx.restore();
 
@@ -2988,6 +3067,16 @@
         header.style.cssText = `font-size:0.75rem; color:#94a3b8; margin-bottom:3px; width:${cssW}px; display:flex; justify-content:space-between; align-items:center; height:20px; padding:0 2px; box-sizing:border-box;`;
         const sub = pageInfo.pageIndex ? ` (P.${pageInfo.pageIndex})` : '';
         header.innerHTML = `<span>P.${pIdx + 1} 【${pageInfo.type}】${pageInfo.name}${sub}</span>`;
+        if (pageInfo.canRotate) {
+          header.firstElementChild.style.cssText = 'min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-right:8px;';
+          const rotBtn = document.createElement('button');
+          rotBtn.type = 'button';
+          rotBtn.className = 'page-rot-btn';
+          rotBtn.title = '右に90°回す';
+          rotBtn.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-rotate"/></svg>回転';
+          rotBtn.onclick = () => rotateCoverPage(pageInfo.type === '表紙' ? 'cover' : 'backCover');
+          header.appendChild(rotBtn);
+        }
         pageCard.appendChild(header);
 
         // Canvasスロット
@@ -3266,7 +3355,7 @@
       const total = combinedPages.length;
 
       try {
-        const { PDFDocument, rgb } = PDFLib;
+        const { PDFDocument, rgb, degrees } = PDFLib;
         const outDoc = await PDFDocument.create();
 
         // 1. 各PDFファイルごとに必要なページインデックスをグループ化
@@ -3299,7 +3388,10 @@
           const embeddedList = await outDoc.embedPdf(srcDoc, pageIndices);
           const pageMap = new Map();
           pageIndices.forEach((origIdx, i) => {
-            pageMap.set(origIdx, embeddedList[i]);
+            // 埋め込むとPDFの「回転」の指定が消えるので、角度を控えておき、配置のときに回す
+            const rot = ((srcDoc.getPage(origIdx).getRotation().angle % 360) + 360) % 360;
+            const angle = rot % 90 === 0 ? rot : 0;   // 90度単位でない指定は、画面の表示と同じく無視する
+            pageMap.set(origIdx, { page: embeddedList[i], angle });
           });
           embeddedMap.set(file, pageMap);
           // イベントループを解放してメモリ回収
@@ -3342,9 +3434,6 @@
             hiCanvas.height = 0;
           } else if (pageInfo.isImage) {
             const imgObj = await loadPreviewImage(pageInfo.file, 2400);
-            const imgW = imgObj.width;
-            const imgH = imgObj.height;
-
             const hiScale = 2.5;
             const canvasW = Math.round(targetW * hiScale);
             const canvasH = Math.round(targetH * hiScale);
@@ -3356,13 +3445,7 @@
             offCtx.fillStyle = '#FFFFFF';
             offCtx.fillRect(0, 0, canvasW, canvasH);
 
-            const fitS = Math.max(canvasW / imgW, canvasH / imgH);
-            const drawW = imgW * fitS;
-            const drawH = imgH * fitS;
-            const offX = (canvasW - drawW) / 2;
-            const offY = (canvasH - drawH) / 2;
-
-            offCtx.drawImage(imgObj.drawable, offX, offY, drawW, drawH);
+            drawImageCover(offCtx, imgObj, pageInfo.rot || 0, canvasW, canvasH);
 
             const jpgUrl = offCanvas.toDataURL('image/jpeg', 0.92);
             const embeddedImg = await outDoc.embedJpg(jpgUrl);
@@ -3379,19 +3462,27 @@
             offCanvas.height = 0;
           } else {
             const pageMap = embeddedMap.get(pageInfo.file);
-            const embedded = pageMap ? pageMap.get(pageInfo.pageIndex - 1) : null;
-            if (embedded) {
-              const s = Math.min(targetW / embedded.width, targetH / embedded.height);
-              const fitW = embedded.width * s;
-              const fitH = embedded.height * s;
+            const entry = pageMap ? pageMap.get(pageInfo.pageIndex - 1) : null;
+            if (entry) {
+              const embedded = entry.page;
+              const angle = (entry.angle + (pageInfo.rot || 0)) % 360;   // PDFの指定＋「回転」ボタンの分
+              const sideways = angle === 90 || angle === 270;
+              // 回したあと（画面で見える向き）の大きさで、用紙の中央に合わせる
+              const viewW = sideways ? embedded.height : embedded.width;
+              const viewH = sideways ? embedded.width : embedded.height;
+              const s = Math.min(targetW / viewW, targetH / viewH);
+              const fitW = viewW * s;
+              const fitH = viewH * s;
               const offX = (targetW - fitW) / 2;
               const offY = (targetH - fitH) / 2;
 
+              // drawPage は (x, y) を軸に回すので、回したあとに枠へ収まる位置を軸にする
               newPage.drawPage(embedded, {
-                x: offX,
-                y: offY,
-                width: fitW,
-                height: fitH,
+                x: offX + ((angle === 180 || angle === 270) ? fitW : 0),
+                y: offY + ((angle === 90 || angle === 180) ? fitH : 0),
+                width: embedded.width * s,
+                height: embedded.height * s,
+                rotate: degrees(-angle),
               });
             }
           }
@@ -3697,13 +3788,34 @@
       }
       return 't:' + p.type;
     }
+    // 表紙・裏表紙を回したとき、黒塗りを、隠している中身と一緒に回す
+    function rotateRedactions(rects, oldPage, newPage) {
+      const turn = ((newPage.rot || 0) - (oldPage.rot || 0) + 360) % 360;
+      if (!turn) return rects;
+      // 用紙の中で、中身が置かれている場所（倍率と左上）。写真は用紙を覆い、PDFは用紙に収まる
+      const place = (p) => {
+        const [W, H] = pageSizeOf(p);
+        const base = newPage.view || [595.28, 841.89];
+        const [vw, vh] = (p.rot === 90 || p.rot === 270) ? [base[1], base[0]] : base;
+        const s = p.isImage ? Math.max(W / vw, H / vh) : Math.min(W / vw, H / vh);
+        return { s, vw, vh, x: (W - vw * s) / 2, y: (H - vh * s) / 2 };
+      };
+      const a = place(oldPage), b = place(newPage);
+      return rects.map(r => {
+        const x = (r.x - a.x) / a.s, y = (r.y - a.y) / a.s, w = r.w / a.s, h = r.h / a.s;
+        const [nx, ny, nw, nh] = turn === 90 ? [a.vh - y - h, x, h, w]
+          : turn === 180 ? [a.vw - x - w, a.vh - y - h, w, h]
+          : [y, a.vw - x - w, h, w];
+        return { ...r, x: nx * b.s + b.x, y: ny * b.s + b.y, w: nw * b.s, h: nh * b.s };
+      });
+    }
     function remapRedactionsTo(newPages) {
       if (lastLayoutPages.length && Object.keys(redactions).length) {
         const byKey = new Map();
-        lastLayoutPages.forEach((p, i) => { if (redactions[i] && redactions[i].length) byKey.set((_pageKeyAlias && _pageKeyAlias[pageKey(p)]) || pageKey(p), redactions[i]); });
+        lastLayoutPages.forEach((p, i) => { if (redactions[i] && redactions[i].length) byKey.set((_pageKeyAlias && _pageKeyAlias[pageKey(p)]) || pageKey(p), { page: p, rects: redactions[i] }); });
         _pageKeyAlias = null;
         const nr = {};
-        newPages.forEach((p, i) => { const r = byKey.get(pageKey(p)); if (r) nr[i] = r; });
+        newPages.forEach((p, i) => { const r = byKey.get(pageKey(p)); if (r) nr[i] = rotateRedactions(r.rects, r.page, p); });
         redactions = nr;
       }
       lastLayoutPages = newPages.slice();
