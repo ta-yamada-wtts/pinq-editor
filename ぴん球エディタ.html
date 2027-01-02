@@ -1034,7 +1034,19 @@
           <div class="section-title">
             <span>目次（表紙の次のページに入ります）</span>
           </div>
-          <textarea class="form-textarea" id="tocText" rows="9" placeholder="1行に1項目。空の行は、そのまま空きになります。" oninput="textEditRefresh()" style="width:100%; padding:8px; border:1px solid var(--border); border-radius:6px; font-size:0.85rem; font-family:inherit; line-height:1.5;"></textarea>
+          <textarea class="form-textarea" id="tocText" rows="9" placeholder="1行に1項目。空の行は、そのまま空きになります。" oninput="textEditRefresh(); tocHeadHint()" style="width:100%; padding:8px; border:1px solid var(--border); border-radius:6px; font-size:0.85rem; font-family:inherit; line-height:1.5;"></textarea>
+          <div id="tocHeadHint" style="display:none; font-size:0.76rem; color:#b45309; margin-top:4px;">「巻頭言」のあとに、書いた人の名前を入れてください。</div>
+          <label style="display:flex; align-items:center; gap:8px; margin-top:10px; font-size:0.85rem; cursor:pointer;">
+            <input type="checkbox" id="chkTocAuto" onchange="toggleTocAuto(this.checked)"> 続きを、本文の並びから自動で作る
+          </label>
+          <div id="tocAutoBox" style="display:none; margin-top:8px;">
+            <div style="font-size:0.76rem; color:var(--text-muted); line-height:1.5;">上の欄に書いた行のあとに、本文の順番で入ります。題名は下で直せます。空にした行は、目次に載りません（上の欄に書いた記事と重なるときは、空にしてください）。</div>
+            <div id="tocAutoList" style="display:flex; flex-direction:column; gap:6px; margin:8px 0;"></div>
+            <div id="tocAutoNote" style="display:none; font-size:0.76rem; color:#b45309; margin-bottom:6px;"></div>
+            <label style="display:flex; align-items:center; gap:8px; font-size:0.82rem; cursor:pointer;">
+              <input type="checkbox" id="chkTocPage" onchange="toggleTocPage(this.checked)"> ページ番号も入れる（完成版PDFの何ページ目か）
+            </label>
+          </div>
         </div>
 
         <!-- 2. 本文 -->
@@ -1439,6 +1451,7 @@
           afterwordPublisher: document.getElementById('afterwordPublisher')?.value || '',
           selectedPaperSize: document.getElementById('selectPaperSize')?.value || 'A4',
           tocText: document.getElementById('tocText')?.value || '',
+          bodyToc: bodyFiles.map(b => b.toc === undefined ? null : b.toc),
           savedAt: Date.now()
         }, 'current');
         const ind = document.getElementById('saveStatusIndicator');
@@ -1561,7 +1574,8 @@
             document.getElementById('coverFileDisplay').style.display = 'flex';
           }
           if (saved.body && Array.isArray(saved.body)) {
-            bodyFiles = saved.body.map(b => ({ name: b.name, file: b.file }));
+            const tocs = Array.isArray(saved.bodyToc) && saved.bodyToc.length === saved.body.length ? saved.bodyToc : [];
+            bodyFiles = saved.body.map((b, i) => ({ name: b.name, file: b.file, toc: typeof tocs[i] === 'string' ? tocs[i] : undefined }));
             renderBodyList();
           }
           if (saved.backCover && saved.backCover.file) {
@@ -1613,7 +1627,7 @@
           if (saved.selectedPaperSize) {
             document.getElementById('selectPaperSize').value = saved.selectedPaperSize;
           }
-          if (typeof saved.tocText === 'string') document.getElementById('tocText').value = saved.tocText;
+          if (typeof saved.tocText === 'string') { document.getElementById('tocText').value = saved.tocText; rememberTocHead(); tocHeadHint(); }
           if (coverFile || bodyFiles.length > 0 || backCoverFile || afterwordImages.length > 0 || (document.getElementById('tocText').value || '').trim()) {
             refreshPreview();
             showToast("前回の編集データを復元しました", "🔄");
@@ -2293,10 +2307,10 @@
         const div = document.createElement('div');
         div.className = 'body-item';
         div.innerHTML = `
-          <div class="body-name" title="${item.name}">
+          <div class="body-name" title="${tlEsc(item.name)}">
             <span class="drag-handle" title="つかんで動かすと並び替え"><svg class="ic" aria-hidden="true"><use href="#i-grip"/></svg></span>
             <span class="body-index">${index + 1}</span>
-            <span>${item.name}</span>
+            <span>${tlEsc(item.name)}</span>
           </div>
           <div style="display:flex; gap:2px;">
             <button class="btn-icon" onclick="moveBody(${index}, -1)" ${index === 0 ? 'disabled' : ''}><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
@@ -2309,6 +2323,7 @@
       const bar = document.getElementById('bodySortBar');
       if (bar) bar.style.display = bodyFiles.length > 1 ? 'flex' : 'none';
       makeSortable(list, '.body-item', '.drag-handle', moveBodyTo);
+      renderTocAuto();
     }
     function moveBody(index, dir) {
       const newIdx = index + dir;
@@ -2511,6 +2526,7 @@
 
       if (seq !== _refreshSeq) return;   // 読み込み中に次の更新が始まったら、そちらに任せる
       combinedPages = pages;
+      updateTocPageNos();
 
       remapRedactionsTo(combinedPages);   // 目次の追加・並び替え・削除でページの番号が動いても、黒塗りは同じページについて回る
 
@@ -3336,6 +3352,15 @@
       showToast("全ページの黒塗りを消去しました", "🗑");
     }
 
+    // 画面に見えている範囲（pt）
+    function visibleBoxOf(page) {
+      const m = page.getMediaBox(), c = page.getCropBox();
+      const left = Math.max(m.x, c.x), bottom = Math.max(m.y, c.y);
+      const right = Math.min(m.x + m.width, c.x + c.width), top = Math.min(m.y + m.height, c.y + c.height);
+      if (right - left < 1 || top - bottom < 1) return { left: m.x, bottom: m.y, right: m.x + m.width, top: m.y + m.height };
+      return { left, bottom, right, top };
+    }
+
     async function exportFinalPdf() {
       if (combinedPages.length === 0) {
         alert("結合するPDFが選択されていません。先に「①ファイル設定」でPDFを選択してください。");
@@ -3385,7 +3410,9 @@
           const srcDoc = await PDFDocument.load(ab);
           const pageIndices = Array.from(pageSet);
           // 一括埋め込み（フォントやリソースを共有して劇的に軽量化＆高速化！）
-          const embeddedList = await outDoc.embedPdf(srcDoc, pageIndices);
+          // 範囲は画面の表示（pdf.js）と同じ：切り抜き（CropBox）と用紙（MediaBox）の重なり。起点が0でないPDFでも端が切れない
+          const srcPages = pageIndices.map(i => srcDoc.getPage(i));
+          const embeddedList = await outDoc.embedPages(srcPages, srcPages.map(visibleBoxOf));
           const pageMap = new Map();
           pageIndices.forEach((origIdx, i) => {
             // 埋め込むとPDFの「回転」の指定が消えるので、角度を控えておき、配置のときに回す
@@ -3528,6 +3555,7 @@
         const note = document.getElementById('archiveSavedNote');
         if (note) note.textContent = archived ? 'アーカイブに保存しました（この端末のブラウザ内）' : '';
 
+        rememberTocHead();
         // 発行完了に伴い、保持していた一時データは自動消去
         clearSavedStateInIndexedDB();
 
@@ -3574,7 +3602,8 @@
       clearAfterwordImages();
       document.getElementById('afterwordIssueName').value = '';
       document.getElementById('afterwordPublisher').value = '';
-      document.getElementById('tocText').value = TOC_DEFAULT;
+      document.getElementById('tocText').value = tocDefault();
+      tocHeadHint();
       const today = new Date();
       const y = today.getFullYear();
       const m = today.getMonth() + 1;
@@ -3742,9 +3771,64 @@
     const tlSafeName = (s) => String(s).replace(/[\\/:*?"<>|]/g, '_');
 
     // ---------- 目次 ----------
-    const TOC_DEFAULT = '巻頭言　　野部\n\nまるれんのこーなー　　練習係\n\n';   // はじめから入っている行（この下に書き足す）
-    document.getElementById('tocText').value = TOC_DEFAULT;
+    // はじめから入っている行（この下に書き足す）。巻頭言の行は、この端末で前に使ったものを覚えておく
+    const tocLs = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+    function tocDefault() { return (tocLs.get('pinq_toc_kantou') || '巻頭言　　') + '\n\nまるれんのこーなー　　練習係\n\n'; }
+    function rememberTocHead() {
+      const l = (document.getElementById('tocText').value || '').split('\n').find(x => /^巻頭言[\s　]*\S/.test(x));
+      if (l) tocLs.set('pinq_toc_kantou', l.replace(/\s+$/, '').slice(0, 60));
+    }
+    function tocHeadHint() {
+      const empty = (document.getElementById('tocText').value || '').split('\n').some(x => /^巻頭言[\s　]*$/.test(x));
+      document.getElementById('tocHeadHint').style.display = empty ? 'block' : 'none';
+    }
+    document.getElementById('tocText').value = tocDefault();
+    tocHeadHint();
+
+    // 本文のファイル名から、目次の題名の下書きを作る。写真・スキャンの自動の名前は、題名にならないので空にする
+    function tocTitleFrom(name) {
+      let t = String(name || '').normalize('NFC').replace(/\.(pdf|jpe?g|png|webp|heic|heif|gif|bmp)$/i, '');
+      t = t.replace(/[\s　_\-]*[（(]\d+[)）]$/, '').replace(/_P[\d\-_,]+$/, '');
+      if (/^(img|dsc|dscf|pxl|image|photo|scan|scanned|screenshot|line|document|untitled|無題|スキャン|写真|名称未設定)[\s_\-\d.]*/i.test(t) && !/[ぁ-んァ-ヶ一-龠]/.test(t.replace(/^(無題|スキャン|写真|名称未設定)/, ''))) return '';
+      t = t.replace(/^\d{1,3}[\s　._\-、．）)]+/, '').replace(/^(ぴん球|ピン球)[\s　_\-・]+/, '');
+      return t.replace(/_+/g, '　').replace(/^[\s　]+|[\s　]+$/g, '');
+    }
+    const tocTitleOf = (item) => item.toc === undefined ? tocTitleFrom(item.name) : item.toc;
+    let tocAuto = tocLs.get('pinq_toc_auto') === '1', tocPage = tocLs.get('pinq_toc_page') === '1';
+    const tocPageNoOf = (item) => combinedPages.findIndex(p => p.type === '本文' && p.file === item.file) + 1;
+    function toggleTocAuto(on) { tocAuto = on; tocLs.set('pinq_toc_auto', on ? '1' : '0'); renderTocAuto(); textEditRefresh(); }
+    function toggleTocPage(on) { tocPage = on; tocLs.set('pinq_toc_page', on ? '1' : '0'); textEditRefresh(); }
+    function setBodyToc(i, v) { if (bodyFiles[i]) { bodyFiles[i].toc = v; tocAutoNote(); textEditRefresh(); debounceSaveState(); } }
+    function tocAutoNote() {
+      const n = bodyFiles.filter(b => !tocTitleOf(b).trim()).length, el = document.getElementById('tocAutoNote');
+      el.style.display = n ? 'block' : 'none';
+      el.textContent = n ? `題名が空の${n}件は、目次に載りません。` : '';
+    }
+    function renderTocAuto() {
+      document.getElementById('chkTocAuto').checked = tocAuto;
+      document.getElementById('chkTocPage').checked = tocPage;
+      document.getElementById('tocAutoBox').style.display = tocAuto ? 'block' : 'none';
+      if (!tocAuto) return;
+      const list = document.getElementById('tocAutoList');
+      list.innerHTML = bodyFiles.length ? bodyFiles.map((b, i) => `<div style="display:flex; align-items:center; gap:6px;"><span style="flex:0 0 1.6em; text-align:right; font-size:0.78rem; color:var(--text-muted);">${i + 1}</span><input type="text" class="form-input" style="flex:1; min-width:0;" maxlength="80" aria-label="本文${i + 1}の目次の題名" placeholder="題名　　名前" value="${tlEsc(tocTitleOf(b))}" title="${tlEsc(b.name)}" oninput="setBodyToc(${i}, this.value)"><span class="toc-pno" style="flex:0 0 3em; font-size:0.75rem; color:var(--text-muted);"></span></div>`).join('')
+        : '<div style="font-size:0.8rem; color:var(--text-muted);">本文を追加すると、ここに並びます。</div>';
+      tocAutoNote();
+      updateTocPageNos();
+    }
+    function updateTocPageNos() {
+      document.querySelectorAll('#tocAutoList .toc-pno').forEach((el, i) => { const n = bodyFiles[i] ? tocPageNoOf(bodyFiles[i]) : 0; el.textContent = n ? 'P.' + n : ''; });
+    }
+    renderTocAuto();
     function getTocLines() {
+      const head = getTocHeadLines();
+      if (!tocAuto) return head;
+      const auto = bodyFiles.filter(b => tocTitleOf(b).trim()).map(b => {
+        const n = tocPage ? tocPageNoOf(b) : 0;
+        return tocTitleOf(b).trim() + (n ? '　　P.' + n : '');
+      });
+      return head.length && auto.length ? head.concat([''], auto) : head.concat(auto);
+    }
+    function getTocHeadLines() {
       const raw = (document.getElementById('tocText').value || '').replace(/\r/g, '').split('\n').map(s => s.replace(/\s+$/, ''));
       while (raw.length && !raw[0].trim()) raw.shift();
       while (raw.length && !raw[raw.length - 1].trim()) raw.pop();
@@ -3982,7 +4066,7 @@
         if (seq !== _toolLoadSeq) { try { doc.destroy(); } catch (e) {} return; }
         if (toolDoc) { try { toolDoc.destroy(); } catch (e) {} }
         toolFile = file; toolDoc = doc; toolPageCount = doc.numPages;
-        info.textContent = `<svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg> ${file.name}　（${toolPageCount}ページ・${tlSizeText(file.size)}）`;
+        info.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg> ${tlEsc(file.name)}　（${toolPageCount}ページ・${tlSizeText(file.size)}）`;
         ['splitResult', 'compressResult'].forEach(id => { document.getElementById(id).innerHTML = ''; });
         tlSplitInit();
         document.getElementById('cmpStatus').textContent = '';
@@ -4071,7 +4155,8 @@
         const base = tlSafeName(tlBaseName(toolFile.name));
         const mkFile = async (idx, name) => {
           const out = await PDFDocument.create();
-          (await out.copyPages(src, idx)).forEach(p => out.addPage(p));
+          const turn = toolFile === coverFile ? coverRot.cover : toolFile === backCoverFile ? coverRot.backCover : 0;
+          (await out.copyPages(src, idx)).forEach(p => { if (turn) p.setRotation(PDFLib.degrees((p.getRotation().angle + turn) % 360)); out.addPage(p); });
           return new File([await out.save()], name, { type: 'application/pdf' });
         };
         if (bi >= 0) {
@@ -4090,6 +4175,7 @@
           }
           _pageKeyAlias = alias;
           const oldName = toolFile.name;
+          pieces.forEach((p, k) => { p.toc = k ? '' : bodyFiles[bi].toc === undefined ? tocTitleFrom(bodyFiles[bi].name) : bodyFiles[bi].toc; });
           bodyFiles.splice(bi, 1, ...pieces);
           clearPdfDocCache();
           renderBodyList(); debounceRefresh();
